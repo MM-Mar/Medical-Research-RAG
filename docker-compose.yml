@@ -1,0 +1,26 @@
+﻿version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - '8000:8000'
+    environment:
+      - DEEPSEEK_API_KEY=
+      - EMBEDDING_MODEL=bge-m3
+      - VECTORSTORE_COLLECTION=medical_research
+    volumes:
+      - ./data:/app/data
+      - ./data/chroma:/app/chroma_data
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
