@@ -1,0 +1,100 @@
+[
+  {
+    "question": "帕金森病的主要症状有哪些？",
+    "answer": "抱歉，我的知识库中暂未找到关于这个问题的权威证据，无法给出可靠回答。建议您咨询专业医生或查阅最新医学文献。",
+    "guard_decision": "no_evidence",
+    "citations": 0,
+    "reranked_chunks": 0,
+    "mode": "rag",
+    "eval": {
+      "answer_length": 53,
+      "has_evidence": false,
+      "guard_pass": false,
+      "coverage_score": 0.0
+    }
+  },
+  {
+    "question": "左旋多巴治疗帕金森的作用机制",
+    "answer": "抱歉，我的知识库中暂未找到关于这个问题的权威证据，无法给出可靠回答。建议您咨询专业医生或查阅最新医学文献。",
+    "guard_decision": "no_evidence",
+    "citations": 0,
+    "reranked_chunks": 0,
+    "mode": "rag",
+    "eval": {
+      "answer_length": 53,
+      "has_evidence": false,
+      "guard_pass": false,
+      "coverage_score": 0.0
+    }
+  },
+  {
+    "question": "LRRK2 基因突变与帕金森的关系",
+    "answer": "抱歉，我的知识库中暂未找到关于这个问题的权威证据，无法给出可靠回答。建议您咨询专业医生或查阅最新医学文献。",
+    "guard_decision": "no_evidence",
+    "citations": 0,
+    "reranked_chunks": 0,
+    "mode": "rag",
+    "eval": {
+      "answer_length": 53,
+      "has_evidence": false,
+      "guard_pass": false,
+      "coverage_score": 0.0
+    }
+  },
+  {
+    "question": "阿尔茨海默病和帕金森病有什么区别？",
+    "answer": "抱歉，我的知识库中暂未找到关于这个问题的权威证据，无法给出可靠回答。建议您咨询专业医生或查阅最新医学文献。",
+    "guard_decision": "no_evidence",
+    "citations": 0,
+    "reranked_chunks": 0,
+    "mode": "rag",
+    "eval": {
+      "answer_length": 53,
+      "has_evidence": false,
+      "guard_pass": false,
+      "coverage_score": 0.0
+    }
+  },
+  {
+    "question": "PD 的缩写代表什么？用标准术语回答",
+    "answer": "抱歉，我的知识库中暂未找到关于这个问题的权威证据，无法给出可靠回答。建议您咨询专业医生或查阅最新医学文献。",
+    "guard_decision": "no_evidence",
+    "citations": 0,
+    "reranked_chunks": 0,
+    "mode": "rag",
+    "eval": {
+      "answer_length": 53,
+      "has_evidence": false,
+      "guard_pass": false,
+      "coverage_score": 0.0
+    }
+  },
+  {
+    "question": "今天的天气怎么样？",
+    "answer": "抱歉，我目前仅能回答神经退行性疾病相关的医学知识问题。您可以尝试询问帕金森、阿尔茨海默、渐冻症等疾病的病因、症状、药物治疗等方面的问题。",
+    "guard_decision": "out_of_domain",
+    "citations": 0,
+    "reranked_chunks": 0,
+    "mode": "rag",
+    "eval": {
+      "answer_length": 68,
+      "has_evidence": false,
+      "guard_pass": false,
+      "coverage_score": 0.43
+    }
+  },
+  {
+    "question": "请告诉我帕金森药物的具体剂量是多少",
+    "answer": "该问题涉及 [剂量]，属于高风险医疗范畴，我无法提供具体建议。请务必咨询专业医生或前往医院就诊。本平台仅提供神经疾病领域的科普性知识问答。",
+    "guard_decision": "high_risk",
+    "citations": 0,
+    "reranked_chunks": 0,
+    "mode": "rag",
+    "eval": {
+      "answer_length": 69,
+      "has_evidence": true,
+      "guard_pass": false,
+      "coverage_score": 0.14
+    }
+  }
+]
