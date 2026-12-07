@@ -1,0 +1,87 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+dist/
+build/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.whl
+
+# ===== 虚拟环境 =====
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.local
+.env.*.local
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ===== 测试 / 覆盖率 =====
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ===== mypy =====
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ===== Ruff =====
+.ruff_cache/
+
+# ===== 数据库 =====
+*.db
+*.sqlite3
+*.sqlite
+data/chroma/
+data/*.db
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ===== 临时 =====
+tmp/
+temp/
+*.tmp
+*.bak
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+
+# ===== LangSmith / LangChain =====
+.langsmith/
+
+# ===== 文档构建 =====
+docs/_build/
+site/
+
+# ===== 迁移 =====
+alembic/versions/*.pyc
