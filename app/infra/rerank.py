@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 from functools import lru_cache
 from app.core.entities import RetrievedChunk
 from app.config import settings
@@ -8,22 +8,23 @@ from app.infra.logger import logger
 class RerankClient:
     def __init__(self) -> None:
         self.model_name = settings.embedding.rerank_model
+        self.provider = settings.embedding.rerank_provider
         self._model = None
         self._available: bool | None = None
 
-    @property
-    def provider(self) -> str:
-        return settings.embedding.rerank_provider
-
     def _ensure_loaded(self):
+        if self.provider in ('noop', 'none', 'local', 'fallback'):
+            self._available = False
+            return None
         if self._available is False:
             return None
         if self._model is not None:
             return self._model
         try:
             from sentence_transformers import CrossEncoder
-            logger.info(f'Loading rerank model: BAAI/{self.model_name}')
-            self._model = CrossEncoder(f'BAAI/{self.model_name}')
+            model_ref = self.model_name if '/' in self.model_name else f'BAAI/{self.model_name}'
+            logger.info(f'Loading rerank model: {model_ref}')
+            self._model = CrossEncoder(model_ref)
             self._available = True
         except Exception as e:
             logger.warning(f'Rerank model not available: {e}, falling back to noop')

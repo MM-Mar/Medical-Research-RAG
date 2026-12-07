@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 from typing import Any
 from app.rag.service.state import RagState
 from app.rag.medical.normalizer import get_normalizer
@@ -85,7 +85,7 @@ class RagNodes:
 
     def guard_check(self, state: RagState) -> RagState:
         question = state.get('normalized_question', state['question'])
-        guard = self.guard.check(question, has_evidence=False)
+        guard = self.guard.check(question, has_evidence=True)
         logger.info(f'[node.guard] decision={guard.decision}')
         skip = guard.decision != 'pass'
         return {
@@ -192,3 +192,4 @@ class RagNodes:
                 'graph_path': c.graph_path,
             })
         return {'answer': answer, 'citations': citations}
+

@@ -1,84 +1,122 @@
-from __future__ import annotations
+﻿from __future__ import annotations
+from dataclasses import dataclass
 from typing import Any
-from app.core.entities import RetrievedChunk, SourceRef
+from app.core.entities import RetrievedChunk, ResolvedTerm
 from app.infra.logger import logger
-from app.infra.neo4j_client import get_neo4j
-from data.cypher_templates import CYPHER_TEMPLATES
 
 
-ENTITY_TYPE_MAP = {
-    'disease': ['DISEASE_GENE_PROTEIN_DRUG', 'DISEASE_SYMPTOMS', 'DISEASE_TREATED_BY_DRUG'],
-    'drug': ['DRUG_PROTEIN_GENE_DISEASE', 'DRUG_TREATS_DISEASE'],
-    'gene': ['GENE_ASSOCIATED_DISEASE'],
-    'protein': [],
-    'symptom': [],
-}
+@dataclass
+class CypherTemplate:
+    name: str
+    query: str
+    entity_type: str
+    description: str
+
+
+CYpher_TEMPLATES: list[CypherTemplate] = [
+    CypherTemplate(
+        name='DISEASE_GENE_PROTEIN_DRUG',
+        query='''MATCH (d:Disease {name: })-[r]-(n)
+                RETURN d.name as disease, labels(n) as ntype, n.name as target, type(r) as relation
+                LIMIT 20''',
+        entity_type='disease',
+        description='疾病-基因-蛋白-药物多跳',
+    ),
+    CypherTemplate(
+        name='DISEASE_SYMPTOMS',
+        query='''MATCH (d:Disease {name: })-[:HAS_SYMPTOM]->(s:Symptom)
+                RETURN d.name as disease, s.name as symptom, s.description as desc
+                LIMIT 20''',
+        entity_type='disease',
+        description='疾病症状',
+    ),
+    CypherTemplate(
+        name='DISEASE_TREATED_BY_DRUG',
+        query='''MATCH (d:Disease {name: })-[:TREATED_BY]->(dr:Drug)
+                RETURN d.name as disease, dr.name as drug, dr.mechanism as mechanism
+                LIMIT 20''',
+        entity_type='disease',
+        description='疾病治疗药物',
+    ),
+    CypherTemplate(
+        name='DRUG_TARGET',
+        query='''MATCH (dr:Drug {name: })-[:TARGETS]->(t)
+                RETURN dr.name as drug, labels(t) as ttype, t.name as target
+                LIMIT 20''',
+        entity_type='drug',
+        description='药物靶点',
+    ),
+    CypherTemplate(
+        name='GENE_DISEASE',
+        query='''MATCH (g:Gene {name: })-[:ASSOCIATED_WITH]->(d:Disease)
+                RETURN g.name as gene, d.name as disease, d.mechanism as mechanism
+                LIMIT 20''',
+        entity_type='gene',
+        description='基因-疾病关联',
+    ),
+    CypherTemplate(
+        name='PROTEIN_DISEASE',
+        query='''MATCH (p:Protein {name: })-[r]-(d:Disease)
+                RETURN p.name as protein, d.name as disease, type(r) as relation
+                LIMIT 20''',
+        entity_type='protein',
+        description='蛋白-疾病关联',
+    ),
+    CypherTemplate(
+        name='PATHWAY_COMPONENTS',
+        query='''MATCH (pw:Pathway {name: })-[:HAS_COMPONENT]->(c)
+                RETURN pw.name as pathway, labels(c) as ctype, c.name as component
+                LIMIT 20''',
+        entity_type='pathway',
+        description='通路组成',
+    ),
+]
 
 
 class MedicalGraphSearch:
-    """医学图谱多跳检索 —— 对标 Java MedicalGraphSearchChannel dispatchByEntity"""
-
     def __init__(self) -> None:
-        self.neo4j = get_neo4j()
-        self.templates = CYPHER_TEMPLATES
+        self._neo4j = None
+        self._templates = CYpher_TEMPLATES
 
-    def search_by_entity(
-        self,
-        entity_name: str,
-        entity_type: str,
-        limit: int = 5,
-    ) -> list[RetrievedChunk]:
-        queries = ENTITY_TYPE_MAP.get(entity_type.lower(), [])
-        if not queries:
-            queries = ['FIND_ENTITY_BY_NAME']
+    @property
+    def neo4j(self):
+        if self._neo4j is None:
+            from app.infra.neo4j_client import get_neo4j
+            self._neo4j = get_neo4j()
+        return self._neo4j
+
+    @property
+    def available(self) -> bool:
+        return self.neo4j.is_available
+
+    def search_by_entity(self, entity_name: str, entity_type: str | None = None) -> list[RetrievedChunk]:
+        if not self.available:
+            return []
 
         chunks: list[RetrievedChunk] = []
-        for tmpl_name in queries:
-            cypher = self.templates.get(tmpl_name)
-            if not cypher:
+        for tpl in self._templates:
+            if entity_type and tpl.entity_type != entity_type:
                 continue
-            params = self._build_params(tmpl_name, entity_name, limit)
             try:
-                records = self.neo4j.run(cypher, params)
-                for rec in records:
-                    chunk = self._record_to_chunk(rec, entity_name, tmpl_name)
-                    if chunk:
-                        chunks.append(chunk)
+                records = self.neo4j.run(tpl.query, {'entity': entity_name})
+                if not records:
+                    continue
+                text_parts = []
+                for rec in records[:5]:
+                    fields = [f'{k}={v}' for k, v in rec.items() if v]
+                    text_parts.append(' | '.join(fields))
+                text = f'[{tpl.description}] ' + '; '.join(text_parts)
+                chunks.append(RetrievedChunk(
+                    text=text,
+                    score=0.6,
+                    source='medical-graph',
+                    doc_name=f'graph:{tpl.name}',
+                    graph_path=[tpl.name],
+                ))
             except Exception as e:
-                logger.warning(f'Graph query {tmpl_name} failed: {e}')
+                logger.warning(f'Graph query {tpl.name} failed: {e}')
+        logger.info(f'Graph search {entity_name}({entity_type}): {len(chunks)} chunks')
+        return chunks
 
-        return chunks[:limit]
-
-    def _build_params(self, tmpl_name: str, entity: str, limit: int) -> dict[str, Any]:
-        params: dict[str, Any] = {'limit': limit}
-        if 'DISEASE' in tmpl_name.upper():
-            params['disease'] = entity
-        elif 'DRUG' in tmpl_name.upper():
-            params['drug'] = entity
-        elif 'GENE' in tmpl_name.upper():
-            params['gene'] = entity
-        elif 'FIND_ENTITY' in tmpl_name:
-            params['keyword'] = entity
-        return params
-
-    def _record_to_chunk(self, record: dict, entity: str, tmpl: str) -> RetrievedChunk | None:
-        try:
-            text_parts = []
-            for k, v in record.items():
-                if k != 'pmids':
-                    text_parts.append(f'{k}: {v}')
-            text = f'[{entity} 图谱] ' + ' | '.join(text_parts)
-            pmids = record.get('pmids', [])
-            return RetrievedChunk(
-                id=f'graph_{entity}_{tmpl}_{hash(text) & 0xFFFF}',
-                text=text,
-                score=0.85,
-                source='medical-graph',
-                doc_name='MedicalGraph',
-                pmids=list(pmids) if isinstance(pmids, list) else [],
-                graph_path=tmpl,
-                payload=record,
-            )
-        except Exception as e:
-            logger.warning(f'Failed to convert graph record: {e}')
-            return None
+    def dispatch_by_entity(self, term: ResolvedTerm) -> list[RetrievedChunk]:
+        return self.search_by_entity(term.standard, term.entity_type)
