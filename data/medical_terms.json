@@ -1,0 +1,607 @@
+[
+  {
+    "alias": "帕金森",
+    "standard": "帕金森",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "帕金森病",
+    "standard": "帕金森",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Parkinson's disease",
+    "standard": "帕金森",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Parkinson disease",
+    "standard": "帕金森",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "PD",
+    "standard": "帕金森",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "原发性帕金森病",
+    "standard": "帕金森",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "震颤麻痹",
+    "standard": "帕金森",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "震颤麻痹症",
+    "standard": "帕金森",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "阿尔茨海默",
+    "standard": "阿尔茨海默",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "阿尔茨海默病",
+    "standard": "阿尔茨海默",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Alzheimer's disease",
+    "standard": "阿尔茨海默",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Alzheimer disease",
+    "standard": "阿尔茨海默",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "AD",
+    "standard": "阿尔茨海默",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "老年痴呆",
+    "standard": "阿尔茨海默",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "老年性痴呆",
+    "standard": "阿尔茨海默",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "渐冻症",
+    "standard": "渐冻症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "肌萎缩侧索硬化症",
+    "standard": "渐冻症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "肌萎缩侧索硬化",
+    "standard": "渐冻症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Amyotrophic Lateral Sclerosis",
+    "standard": "渐冻症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "ALS",
+    "standard": "渐冻症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "运动神经元病",
+    "standard": "渐冻症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "MND",
+    "standard": "渐冻症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "多系统萎缩",
+    "standard": "多系统萎缩",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Multiple System Atrophy",
+    "standard": "多系统萎缩",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "MSA",
+    "standard": "多系统萎缩",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "路易体痴呆",
+    "standard": "路易体痴呆",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Dementia with Lewy Bodies",
+    "standard": "路易体痴呆",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "DLB",
+    "standard": "路易体痴呆",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "亨廷顿舞蹈症",
+    "standard": "亨廷顿舞蹈症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Huntington's disease",
+    "standard": "亨廷顿舞蹈症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Huntington disease",
+    "standard": "亨廷顿舞蹈症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "舞蹈症",
+    "standard": "亨廷顿舞蹈症",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "左旋多巴",
+    "standard": "Levodopa",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "L-DOPA",
+    "standard": "Levodopa",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "美多芭",
+    "standard": "Levodopa",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "司来吉兰",
+    "standard": "Selegiline",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "Eldepryl",
+    "standard": "Selegiline",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "咪多吡",
+    "standard": "Selegiline",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "普拉克索",
+    "standard": "Pramipexole",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "森福罗",
+    "standard": "Pramipexole",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "罗匹尼罗",
+    "standard": "Ropinirole",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "吡贝地尔",
+    "standard": "Piribedil",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "泰舒达",
+    "standard": "Piribedil",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "金刚烷胺",
+    "standard": "Amantadine",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "卡比多巴",
+    "standard": "Carbidopa",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "恩他卡朋",
+    "standard": "Entacapone",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "COMT抑制剂",
+    "standard": "Entacapone",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "多奈哌齐",
+    "standard": "Donepezil",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "安理申",
+    "standard": "Donepezil",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "卡巴拉汀",
+    "standard": "Rivastigmine",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "艾斯能",
+    "standard": "Rivastigmine",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "加兰他敏",
+    "standard": "Galantamine",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "美金刚",
+    "standard": "Memantine",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "易倍申",
+    "standard": "Memantine",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "利鲁唑",
+    "standard": "Riluzole",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "利鲁唑片",
+    "standard": "Riluzole",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "依达拉奉",
+    "standard": "Edaravone",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "Radavellone",
+    "standard": "Edaravone",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "LRRK2",
+    "standard": "LRRK2",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "PARK2",
+    "standard": "PARK2",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "parkin",
+    "standard": "PARK2",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "PINK1",
+    "standard": "PINK1",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "DJ-1",
+    "standard": "DJ-1",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "SNCAS1",
+    "standard": "SNCA",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "alpha-synuclein",
+    "standard": "SNCA",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "α-突触核蛋白",
+    "standard": "SNCA",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "APOE",
+    "standard": "APOE",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "APP",
+    "standard": "APP",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "PSEN1",
+    "standard": "PSEN1",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "PSEN2",
+    "standard": "PSEN2",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "SOD1",
+    "standard": "SOD1",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "TDP-43",
+    "standard": "TARDBP",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "FUS",
+    "standard": "FUS",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "C9orf72",
+    "standard": "C9orf72",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "静止性震颤",
+    "standard": "静止性震颤",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "运动迟缓",
+    "standard": "运动迟缓",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "肌肉僵硬",
+    "standard": "肌肉僵硬",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "肌强直",
+    "standard": "肌强直",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "姿势步态障碍",
+    "standard": "姿势步态障碍",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "表情减少",
+    "standard": "表情减少",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "面具脸",
+    "standard": "面具脸",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "小写症",
+    "standard": "小写症",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "平衡障碍",
+    "standard": "平衡障碍",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "吞咽困难",
+    "standard": "吞咽困难",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "记忆力下降",
+    "standard": "记忆力下降",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "记忆力减退",
+    "standard": "记忆力下降",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "认知障碍",
+    "standard": "认知障碍",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "定向障碍",
+    "standard": "定向障碍",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "空间定向障碍",
+    "standard": "空间定向障碍",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "语言障碍",
+    "standard": "语言障碍",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "计算能力下降",
+    "standard": "计算能力下降",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "人格改变",
+    "standard": "人格改变",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "肌肉无力",
+    "standard": "肌肉无力",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "肌肉萎缩",
+    "standard": "肌肉萎缩",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "吞咽障碍",
+    "standard": "吞咽困难",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "言语不清",
+    "standard": "言语不清",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "呼吸衰竭",
+    "standard": "呼吸衰竭",
+    "entity_type": "Symptom"
+  },
+  {
+    "alias": "癫痫",
+    "standard": "癫痫",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Epilepsy",
+    "standard": "癫痫",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "EP",
+    "standard": "癫痫",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "羊角风",
+    "standard": "癫痫",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "多发性硬化",
+    "standard": "多发性硬化",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Multiple Sclerosis",
+    "standard": "多发性硬化",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "MS",
+    "standard": "多发性硬化",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "重症肌无力",
+    "standard": "重症肌无力",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "Myasthenia Gravis",
+    "standard": "重症肌无力",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "MG",
+    "standard": "重症肌无力",
+    "entity_type": "Disease"
+  },
+  {
+    "alias": "丙戊酸钠",
+    "standard": "Valproate",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "卡马西平",
+    "standard": "Carbamazepine",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "奥卡西平",
+    "standard": "Oxcarbazepine",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "拉莫三嗪",
+    "standard": "Lamotrigine",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "左乙拉西坦",
+    "standard": "Levetiracetam",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "托吡酯",
+    "standard": "Topiramate",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "干扰素β",
+    "standard": "Interferon Beta",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "特立氟胺",
+    "standard": "Teriflunomide",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "富马酸二甲酯",
+    "standard": "Dimethyl Fumarate",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "纳他珠单抗",
+    "standard": "Natalizumab",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "奥瑞珠单抗",
+    "standard": "Ocrelizumab",
+    "entity_type": "Drug"
+  },
+  {
+    "alias": "SCN1A",
+    "standard": "SCN1A",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "KCNQ2",
+    "standard": "KCNQ2",
+    "entity_type": "Gene"
+  },
+  {
+    "alias": "亨廷顿",
+    "standard": "亨廷顿舞蹈症",
+    "entity_type": "Disease"
+  }
+]
