@@ -1,0 +1,25 @@
+# Bad Case 清单
+
+> 记录评测与端到端验证中发现的 Bad Case，每条包含现象、原因、修复状态。
+
+## 已修复
+
+| # | 问题 | 原因 | 修复 |
+|---|------|------|------|
+| 1 | 向量检索返回全部距离 1.0、与查询无关 | `TfidfEmbeddings` 单样本拟合 SVD 失败，所有查询向量退化为零向量 | 改用确定性 `HashingEmbeddings`（char n-gram 哈希），重跑 `scripts/index_documents.py` |
+| 2 | LangGraph 并行检索节点并发访问 Chroma 报 `RustBindingsAPI` / 路径错误 | `VectorStoreClient` 懒初始化无锁，多线程同时建 client/collection | 加 `threading.RLock` 保护初始化与查询 |
+| 3 | `generate_answer` 流式输出不可用 | `LLMClient` 缺少 `stream/astream/ainvoke_prompt` | 补齐流式与异步 prompt 接口 |
+| 4 | 图谱检索模板报错/无结果 | 7 条 Cypher 模板使用 `{name: }` 空占位，无法参数绑定 | 全部改为 `$name` 具名参数 |
+| 5 | SSE `token` 事件把意图分类/查询改写的中间 LLM 输出也推给前端 | `astream_events` 对每个 `on_chat_model_stream` 都转发 | 仅 `langgraph_node == generate_answer` 的 token 对外输出 |
+| 6 | MCP `check_medical_guard` 工具调用报 `AttributeError` | 读取了不存在的 `result.risk_keywords` / `matched_terms` | 改为 `matched_keywords` |
+| 7 | `query_medical_knowledge` 在 Agent 模式下重复初始化 `RAGService` | Researcher 每次调用新建 `RAGService()`，反复编译图 | 复用 `app/api/deps` 单例服务（见 Agent 工具复用） |
+
+## 待改进
+
+| # | 问题 | 原因 | 建议 |
+|---|------|------|------|
+| 8 | 术语表 121 条，PLAN 目标 182 条 | Java 源 `medical-term-synonyms.txt` 有效行 129 条（注释/空行除外），与 PLAN 数字不一致 | 以 Java 源实际 121 条去重后为准，或补充同义词到 182 |
+| 9 | rerank 为 noop | 本地未安装 bge-reranker-v2-m3 模型 | 有 GPU/模型后切 `RERANK_PROVIDER=local` |
+| 10 | Neo4j 图谱通道空结果 | 本地未启动 Neo4j | 启动 Neo4j 并导入图谱后自动生效 |
+| 11 | RAGAS 使用本地近似实现 | ragas 0.2 依赖 `langchain_community.chat_models.vertexai`，当前 langchain-community 0.4 已移除 | 安装兼容版 ragas 或升级 ragas 到支持 0.4 的版本 |
+| 12 | 同义词表未覆盖 PD 大小写独立映射 | 小写归一化后 `PD`/`pd` 合并 | 已按 `alias.lower()` 去重，属预期行为 |
