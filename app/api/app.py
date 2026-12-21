@@ -32,11 +32,18 @@ async def lifespan(app: FastAPI):
 
 
 def create_app(mount_mcp: bool = True) -> FastAPI:
+    from app.config import settings
+    from app.core.rate_limiter import TokenBucketRateLimiter
+
     app = FastAPI(
         title="Medical-Research-RAG",
         description="医学研究 RAG + 多 Agent 协作系统",
         version="0.1.0",
         lifespan=lifespan,
+    )
+    app.state.rate_limiter = TokenBucketRateLimiter(
+        capacity=settings.rate_limit.rate_limit_capacity,
+        refill_rate=settings.rate_limit.rate_limit_refill_rate,
     )
 
     app.add_middleware(
