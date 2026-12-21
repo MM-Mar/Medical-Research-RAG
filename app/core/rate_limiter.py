@@ -51,8 +51,9 @@ class TokenBucketRateLimiter:
         pipe.hget(key, "last_refill")
         tokens_str, last_refill_str = await pipe.execute()
 
-        tokens = float(tokens_str) if tokens_str else float(self.capacity)
-        last_refill = float(last_refill_str) if last_refill_str else now
+        # 注意：tokens 可能恰好为 0，需用 is None 判断是否首次，否则会被误重置为满桶
+        tokens = float(tokens_str) if tokens_str is not None else float(self.capacity)
+        last_refill = float(last_refill_str) if last_refill_str is not None else now
         tokens = min(self.capacity, tokens + (now - last_refill) * self.refill_rate)
         if tokens >= 1:
             pipe = self.redis.pipeline()

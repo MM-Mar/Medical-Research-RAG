@@ -71,7 +71,12 @@ class IntentClassifier:
         import json
         content = content.strip()
         if content.startswith('`'):
-            content = content.split('\n', 1)[-1].rsplit('`', 1)[0]
+            # 去掉 ```json / ``` 围栏：取第一行之后的正文，再裁掉结尾的 ```
+            body = content.split('\n', 1)[-1] if '\n' in content else content.strip('`')
+            content = body.strip()
+            if content.endswith('```'):
+                content = content[:-3].strip()
+            content = content.strip('`').strip()
         data = json.loads(content)
         kind = IntentKind(data.get('kind', 'unknown'))
         return IntentResult(

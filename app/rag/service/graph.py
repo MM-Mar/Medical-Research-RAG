@@ -98,7 +98,9 @@ class RAGService:
 
     def query(self, question: str, thread_id: str | None = None, user_id: str | None = None) -> dict[str, Any]:
         """同步入口 —— 供 MCP / Agent 工具 / 评测脚本调用，内部走异步图"""
-        config = {'configurable': {'thread_id': thread_id or 'default'}}
+        from app.core.trace import trace_config
+
+        config = trace_config(thread_id, user_id)
         state = self._build_state(question, thread_id, user_id, self._load_history_summary(thread_id, user_id))
         try:
             asyncio.get_running_loop()
@@ -109,13 +111,17 @@ class RAGService:
             return pool.submit(asyncio.run, self.graph.ainvoke(state, config)).result()
 
     async def aquery(self, question: str, thread_id: str | None = None, user_id: str | None = None) -> dict[str, Any]:
-        config = {'configurable': {'thread_id': thread_id or 'default'}}
+        from app.core.trace import trace_config
+
+        config = trace_config(thread_id, user_id)
         state = self._build_state(question, thread_id, user_id, self._load_history_summary(thread_id, user_id))
         result = await self.graph.ainvoke(state, config)
         return result
 
     async def stream(self, question: str, thread_id: str | None = None) -> AsyncIterator[dict[str, Any]]:
-        config = {'configurable': {'thread_id': thread_id or 'default'}}
+        from app.core.trace import trace_config
+
+        config = trace_config(thread_id)
         state = self._build_state(question, thread_id, None)
         async for event in self.graph.astream_events(state, config, version='v2'):
             yield event

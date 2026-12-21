@@ -27,7 +27,15 @@
 
 ## 测试覆盖率
 
-`python -m pytest tests -q --cov=app` → 120 个测试通过，整体覆盖率 **68%**（核心模块 80%+）。
+`python -m pytest tests -q --cov=app` → **266 个测试通过，整体覆盖率 89%**。
+
+| 模块 | 覆盖率 |
+|------|--------|
+| app/core | 90%+ |
+| app/rag/source, memory, prompt, retriever | 83–100% |
+| app/agent | 80%+ |
+| app/system | 90%+ |
+| app/api | 70–100% |
 
 ## 说明
 
