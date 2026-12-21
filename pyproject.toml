@@ -57,7 +57,8 @@ dependencies = [
     "aiofiles>=24.1.0",
     "anyio>=4.3.0",
 
-    "ragas>=0.2.0",
+    # ragas>=0.4.4 才兼容 langchain-community 0.4（旧版会导入已移除的 chat_models.vertexai）
+    "ragas>=0.4.4",
     "evaluate>=0.4.2",
 
     "python-dotenv>=1.0.1",
