@@ -11,6 +11,7 @@ from app.rag.retriever.keyword_retriever import KeywordRetriever
 from app.rag.retriever.fusion import RRFusion
 from app.rag.medical.graph_search import MedicalGraphSearch
 from app.rag.generation.generator import RAGGenerator
+from app.rag.source import SourcesAssembler
 from app.infra.rerank import get_rerank
 from app.infra.logger import logger
 
@@ -208,13 +209,7 @@ class RagNodes:
             return {'answer': '抱歉，我的知识库中暂未找到相关证据。'}
         answer = await self.generator.agenerate(question, chunks, history)
         logger.info(f'[node.generate] answer len={len(answer)}')
-        citations = []
-        for i, c in enumerate(chunks[:8], start=1):
-            citations.append({
-                'index': i,
-                'source_type': c.source,
-                'source_display': c.doc_name,
-                'pmids': c.pmids,
-                'graph_path': c.graph_path,
-            })
+        # 文档级来源装配：按 doc_id 去重、最高分优先、统一编号（对标 Java SourcesAssembler）
+        sources = SourcesAssembler().assemble(chunks)
+        citations = SourcesAssembler().to_citations(sources)
         return {'answer': answer, 'citations': citations}

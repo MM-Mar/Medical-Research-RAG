@@ -55,19 +55,25 @@ app/
 │   ├── rewrite/    # 查询改写
 │   ├── generation/ # RAG 生成（引用标注）
 │   ├── evaluation/ # 检索指标 + RAGAS
+│   ├── memory/     # 会话记忆 / 摘要 / 实体记忆
+│   ├── source/     # SourceRef / Grounding / CitationMarkup
+│   ├── guidance/   # 意图澄清引导 / 推荐问题
+│   ├── prompt/     # 模板加载 / 上下文格式化 / Prompt Slot
 │   └── service/    # LangGraph StateGraph + SSE 流式管线
 ├── agent/      # Coordinator / Researcher / Critic 多 Agent 图 + Tools
+│               #   skill/（技能手册+遮蔽）trace/（执行轨迹）confirm/（人在回路）
 ├── api/        # FastAPI 路由 + Schemas
-├── mcp/        # MCP Server（MCP 2.x）
+├── mcp/        # MCP Server（4 Tool + 2 Resource + 1 Prompt）
 └── system/     # SQLAlchemy 模型 / DAO / JWT / RBAC / 审计
 ```
 
 ## 测试与评测
 
 ```bash
-python -m pytest tests -q          # 45 个测试
+python -m pytest tests -q          # 120 个测试
 python scripts/eval_runner.py      # Hit@5 / Recall@5 / MRR 检索评测
 python scripts/eval.py --run-generation  # 含生成指标
+python scripts/eval.py --run-ragas       # RAGAS 四维度
 ```
 
 ## 技术栈

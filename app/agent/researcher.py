@@ -46,8 +46,9 @@ class ResearcherAgent:
 
         researcher_citations = []
         try:
-            from app.rag.service.graph import RAGService
-            rag = RAGService()
+            from app.api.deps import get_rag_service
+
+            rag = get_rag_service()
             result = rag.query(query)
             rag_answer = result.get('answer', '')
             citations = result.get('citations', [])
