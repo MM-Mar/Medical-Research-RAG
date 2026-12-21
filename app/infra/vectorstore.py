@@ -1,4 +1,5 @@
 from __future__ import annotations
+import threading
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -15,29 +16,37 @@ class VectorStoreClient:
         self.collection_name = settings.vector_store.collection_name
         self._client = None
         self._collection = None
+        # LangGraph 并行节点会在多个线程同时访问 Chroma，需加锁保护延迟初始化
+        self._lock = threading.RLock()
 
     def _ensure_client(self):
-        if self._client is not None:
+        with self._lock:
+            if self._client is not None:
+                return self._client
+            if self.store_type == "chroma":
+                persist_dir = Path(settings.vector_store.chroma_persist_dir)
+                persist_dir.mkdir(parents=True, exist_ok=True)
+                self._client = chromadb.PersistentClient(
+                    path=str(persist_dir),
+                    settings=ChromaSettings(anonymized_telemetry=False),
+                )
+            else:
+                raise NotImplementedError(f"Vector store {self.store_type} not implemented")
             return self._client
-        if self.store_type == 'chroma':
-            persist_dir = Path(settings.vector_store.chroma_persist_dir)
-            persist_dir.mkdir(parents=True, exist_ok=True)
-            self._client = chromadb.PersistentClient(
-                path=str(persist_dir),
-                settings=ChromaSettings(anonymized_telemetry=False),
-            )
-        else:
-            raise NotImplementedError(f'Vector store {self.store_type} not implemented')
-        return self._client
 
     def get_or_create_collection(self):
-        client = self._ensure_client()
-        if self._collection is None:
-            self._collection = client.get_or_create_collection(
-                name=self.collection_name, metadata={'hnsw:space': 'cosine'},
-            )
-            logger.info(f'Vector collection ready: {self.collection_name}, count={self._collection.count()}')
-        return self._collection
+        with self._lock:
+            client = self._ensure_client()
+            if self._collection is None:
+                self._collection = client.get_or_create_collection(
+                    name=self.collection_name,
+                    metadata={"hnsw:space": "cosine"},
+                )
+                logger.info(
+                    f"Vector collection ready: {self.collection_name}, "
+                    f"count={self._collection.count()}"
+                )
+            return self._collection
 
     def upsert(self, ids, texts, metadatas=None, embeddings=None):
         coll = self.get_or_create_collection()
@@ -49,12 +58,12 @@ class VectorStoreClient:
         coll = self.get_or_create_collection()
         query_emb = get_embedding().embed(query_text)
         kwargs: dict[str, Any] = {
-            'query_embeddings': [query_emb],
-            'n_results': n_results,
-            'include': ['documents', 'metadatas', 'distances'],
+            "query_embeddings": [query_emb],
+            "n_results": n_results,
+            "include": ["documents", "metadatas", "distances"],
         }
         if where:
-            kwargs['where'] = where
+            kwargs["where"] = where
         return coll.query(**kwargs)
 
     def delete(self, ids):
