@@ -21,6 +21,12 @@ API_PREFIX = "/api/v1"
 async def lifespan(app: FastAPI):
     logger.info("Medical-Research-RAG API starting up")
     try:
+        from app.core.trace import configure_tracing
+
+        configure_tracing()
+    except Exception as e:
+        logger.warning(f"Tracing init skipped: {e}")
+    try:
         from app.infra.db import ensure_tables
 
         ensure_tables()
