@@ -23,3 +23,12 @@
 | 10 | Neo4j 图谱通道空结果 | 本地未启动 Neo4j | 启动 Neo4j 并导入图谱后自动生效 |
 | 11 | RAGAS 使用本地近似实现 | ragas 0.2 依赖 `langchain_community.chat_models.vertexai`，当前 langchain-community 0.4 已移除 | 安装兼容版 ragas 或升级 ragas 到支持 0.4 的版本 |
 | 12 | 同义词表未覆盖 PD 大小写独立映射 | 小写归一化后 `PD`/`pd` 合并 | 已按 `alias.lower()` 去重，属预期行为 |
+
+## 本批次新发现并修复
+
+| # | 问题 | 原因 | 修复 |
+|---|------|------|------|
+| 13 | Redis 令牌桶限流失效 | `tokens` 恰好为 `0.0` 时被当成未初始化，重置为满桶 | 改用 `is None` 判断首次 |
+| 14 | `search_literature` 工具报 `'set' object is not subscriptable` | 对 `set` 做了 `[:10]` 切片 | 先排序再切片 |
+| 15 | LLM 返回 ```json 围栏时意图解析失败 | 去围栏后残留 `` ` `` | 规范化去围栏后再 `json.loads` |
+| 16 | 上下文锚点无法注入引用编号 | `CitationContextEnricher` 正则不匹配带 `doc=` 属性的 `<content>` | 正则支持属性前后两段 |
