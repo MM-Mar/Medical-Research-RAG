@@ -13,21 +13,23 @@
 | Recall@5 | 1.00 |
 | MRR@5 | 0.90 |
 
-## RAGAS 四维度（本地近似实现，ragas 库不可用时降级）
+## RAGAS 四维度（官方 ragas 0.4.4，backend=official）
 
 | 指标 | 数值 |
 |------|------|
-| Faithfulness | 0.55 |
-| Answer Relevancy | 0.77 |
-| Context Precision | 0.46 |
-| Context Recall | 0.80 |
+| Faithfulness | 0.898 |
+| Answer Relevancy | 0.774 |
+| Context Precision | 0.774 |
+| Context Recall | 0.800 |
 
-> 注：当前环境 ragas 0.2 依赖的 `langchain_community.chat_models.vertexai` 在 langchain-community 0.4 已移除，
-> 因此使用 `RAGASEvaluator` 的本地 token 覆盖率近似实现；安装兼容版本 ragas 后会自动切回官方实现。
+> LLM 判定使用 DeepSeek（OpenAI 兼容协议，`max_tokens=4096`），embedding 使用项目内
+> HashingEmbeddings（同时实现 LangChain 与 ragas 两套协议）。
+> 完整报告：`data/eval_report_ragas.json`；日志：`logs/ragas_eval.log`。
+> 无 API Key 或 ragas 不可用时自动降级到本地 token 覆盖率近似实现。
 
 ## 测试覆盖率
 
-`python -m pytest tests -q --cov=app` → **266 个测试通过，整体覆盖率 89%**。
+`python -m pytest tests -q --cov=app` → **277 个测试通过，整体覆盖率 89%**。
 
 | 模块 | 覆盖率 |
 |------|--------|

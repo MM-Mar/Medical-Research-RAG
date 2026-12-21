@@ -21,7 +21,6 @@
 | 8 | 术语表 121 条，PLAN 目标 182 条 | Java 源 `medical-term-synonyms.txt` 有效行 129 条（注释/空行除外），与 PLAN 数字不一致 | 以 Java 源实际 121 条去重后为准，或补充同义词到 182 |
 | 9 | rerank 为 noop | 本地未安装 bge-reranker-v2-m3 模型 | 有 GPU/模型后切 `RERANK_PROVIDER=local` |
 | 10 | Neo4j 图谱通道空结果 | 本地未启动 Neo4j | 启动 Neo4j 并导入图谱后自动生效 |
-| 11 | RAGAS 使用本地近似实现 | ragas 0.2 依赖 `langchain_community.chat_models.vertexai`，当前 langchain-community 0.4 已移除 | 安装兼容版 ragas 或升级 ragas 到支持 0.4 的版本 |
 | 12 | 同义词表未覆盖 PD 大小写独立映射 | 小写归一化后 `PD`/`pd` 合并 | 已按 `alias.lower()` 去重，属预期行为 |
 
 ## 本批次新发现并修复
@@ -32,3 +31,5 @@
 | 14 | `search_literature` 工具报 `'set' object is not subscriptable` | 对 `set` 做了 `[:10]` 切片 | 先排序再切片 |
 | 15 | LLM 返回 ```json 围栏时意图解析失败 | 去围栏后残留 `` ` `` | 规范化去围栏后再 `json.loads` |
 | 16 | 上下文锚点无法注入引用编号 | `CitationContextEnricher` 正则不匹配带 `doc=` 属性的 `<content>` | 正则支持属性前后两段 |
+| 17 | RAGAS 始终使用本地近似实现 | ragas 0.4.3 依赖已移除的 `langchain_community.chat_models.vertexai`；且 collections 新指标不是 ragas `Metric` 子类，`evaluate()` 抛 TypeError 被静默吞掉 | 升级 ragas 0.4.4 + 统一使用旧式 Metric 指标 + 补回归测试断言官方路径被调用 |
+| 18 | RAGAS faithfulness 为 NaN | 指标内部 LLM 输出默认 `max_tokens` 过小，触发 `IncompleteOutputException` | `llm_factory` 显式传 `max_tokens=4096`；非数值指标用本地估计补齐 |

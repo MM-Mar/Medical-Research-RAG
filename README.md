@@ -70,12 +70,13 @@ app/
 ## 测试与评测
 
 ```bash
-python -m pytest tests -q          # 266 个测试，覆盖率 89%
+python -m pytest tests -q          # 277 个测试，覆盖率 89%
 python -m pytest tests -q --cov=app --cov-report=term  # 覆盖率报告
 python -m alembic upgrade head     # 建表（Alembic 迁移）
 python scripts/eval_runner.py      # Hit@5 / Recall@5 / MRR 检索评测
 python scripts/eval.py --run-generation  # 含生成指标
-python scripts/eval.py --run-ragas       # RAGAS 四维度
+python scripts/eval.py --run-ragas       # RAGAS 四维度（官方 ragas 0.4.4）
+python scripts/eval.py --run-ragas --ragas-local  # 强制本地近似实现（不调 LLM）
 ```
 
 ## 技术栈
