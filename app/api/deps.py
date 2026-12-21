@@ -46,13 +46,15 @@ def run_chat(query: str, thread_id: str | None, user_id: str | None, use_agent: 
         }
     result = get_rag_service().query(query, thread_id=thread_id, user_id=user_id)
     guard = result.get("guard_result")
-    return {
+    payload = {
         "answer": result.get("answer", "") or "",
         "guard_decision": guard.decision if guard else "pass",
         "guard_message": guard.message if guard else None,
         "citations": result.get("citations", []) or [],
         "thread_id": thread_id,
     }
+    _remember_turn(thread_id, user_id, query, payload)
+    return payload
 
 
 async def arun_chat(query: str, thread_id: str | None, user_id: str | None, use_agent: bool) -> dict[str, Any]:
@@ -61,10 +63,26 @@ async def arun_chat(query: str, thread_id: str | None, user_id: str | None, use_
         return run_chat(query, thread_id, user_id, use_agent)
     result = await get_rag_service().aquery(query, thread_id=thread_id, user_id=user_id)
     guard = result.get("guard_result")
-    return {
+    payload = {
         "answer": result.get("answer", "") or "",
         "guard_decision": guard.decision if guard else "pass",
         "guard_message": guard.message if guard else None,
         "citations": result.get("citations", []) or [],
         "thread_id": thread_id,
     }
+    _remember_turn(thread_id, user_id, query, payload)
+    return payload
+
+
+def _remember_turn(
+    thread_id: str | None, user_id: str | None, query: str, payload: dict[str, Any]
+) -> None:
+    """把本轮问答写入会话记忆（Guard 拦截的拒答也记录，但由记忆层决定是否参与摘要）。"""
+    if not thread_id:
+        return
+    try:
+        from app.rag.memory import get_memory_service
+
+        get_memory_service().append_turn(thread_id, user_id, query, payload.get("answer", ""))
+    except Exception:
+        pass
