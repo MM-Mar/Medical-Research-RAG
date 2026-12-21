@@ -1,0 +1,27 @@
+[
+  {
+    "question": "帕金森病的主要症状有哪些？",
+    "relevant_doc_ids": ["parkinsons_overview", "pd_vs_ad"],
+    "ground_truth": "帕金森病以运动症状为核心：静止性震颤、肌强直、运动迟缓；认知障碍多在晚期出现。"
+  },
+  {
+    "question": "左旋多巴治疗帕金森的作用机制",
+    "relevant_doc_ids": ["levodopa_mechanism", "parkinsons_overview"],
+    "ground_truth": "左旋多巴是多巴胺前体，可穿过血脑屏障，在脑内被多巴脱羧酶转化为多巴胺，补充纹状体多巴胺缺乏。"
+  },
+  {
+    "question": "LRRK2 基因突变与帕金森的关系",
+    "relevant_doc_ids": ["lrrk2_pd"],
+    "ground_truth": "LRRK2 基因突变是帕金森病常见的遗传风险因素，与家族性和散发性帕金森病均相关。"
+  },
+  {
+    "question": "阿尔茨海默病和帕金森病有什么区别？",
+    "relevant_doc_ids": ["pd_vs_ad", "alzheimers_overview", "parkinsons_overview"],
+    "ground_truth": "阿尔茨海默病以认知障碍为核心，帕金森病以运动症状为核心，认知障碍多在晚期出现。"
+  },
+  {
+    "question": "阿尔茨海默病有哪些主要特征？",
+    "relevant_doc_ids": ["alzheimers_overview"],
+    "ground_truth": "阿尔茨海默病以进行性认知障碍、记忆减退为主要特征。"
+  }
+]
