@@ -69,6 +69,11 @@ class FakeRagService:
             "guard_result": self.guard,
         }
 
+    async def aquery(
+        self, question: str, thread_id: str | None = None, user_id: str | None = None
+    ) -> dict:
+        return self.query(question, thread_id, user_id)
+
 
 def parse_sse(raw: str) -> list[tuple[str | None, str]]:
     """解析 SSE 文本为 [(event, data_str)]。"""

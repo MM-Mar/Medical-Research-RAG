@@ -53,3 +53,18 @@ def run_chat(query: str, thread_id: str | None, user_id: str | None, use_agent: 
         "citations": result.get("citations", []) or [],
         "thread_id": thread_id,
     }
+
+
+async def arun_chat(query: str, thread_id: str | None, user_id: str | None, use_agent: bool) -> dict[str, Any]:
+    """异步非流式对话入口 —— RAG 路径直接 await 异步图，避免阻塞事件循环。"""
+    if use_agent:
+        return run_chat(query, thread_id, user_id, use_agent)
+    result = await get_rag_service().aquery(query, thread_id=thread_id, user_id=user_id)
+    guard = result.get("guard_result")
+    return {
+        "answer": result.get("answer", "") or "",
+        "guard_decision": guard.decision if guard else "pass",
+        "guard_message": guard.message if guard else None,
+        "citations": result.get("citations", []) or [],
+        "thread_id": thread_id,
+    }

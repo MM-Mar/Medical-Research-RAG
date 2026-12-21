@@ -3,7 +3,7 @@ from uuid import uuid4
 from fastapi import APIRouter
 from sse_starlette.sse import EventSourceResponse
 
-from app.api.deps import get_agent_service, get_rag_service, run_chat
+from app.api.deps import arun_chat, get_agent_service, get_rag_service
 from app.api.schemas import ChatRequest, ChatResponse
 from app.infra.logger import logger
 from app.rag.service.stream_pipeline import stream_agent_events, stream_rag_events
@@ -15,7 +15,7 @@ router = APIRouter(tags=["chat"])
 async def chat(req: ChatRequest) -> ChatResponse:
     try:
         thread_id = req.thread_id or uuid4().hex
-        payload = run_chat(req.query, thread_id, req.user_id, req.use_agent)
+        payload = await arun_chat(req.query, thread_id, req.user_id, req.use_agent)
         return ChatResponse(**payload)
     except Exception as e:
         logger.error(f"chat endpoint error: {e}")

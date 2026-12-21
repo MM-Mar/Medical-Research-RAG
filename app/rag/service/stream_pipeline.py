@@ -9,9 +9,7 @@ RAG_NODE_NAMES = {
     "normalize_and_classify",
     "guard_check",
     "rewrite_query",
-    "retrieve_vector",
-    "retrieve_keyword",
-    "retrieve_graph",
+    "retrieve_channels",
     "fuse_and_rerank",
     "generate_answer",
 }
@@ -51,9 +49,12 @@ def _summarize_node(node: str, output: Any) -> dict[str, Any]:
         }
     if node == "rewrite_query":
         return {"sub_queries": output.get("sub_queries", []) or []}
-    if node in ("retrieve_vector", "retrieve_keyword", "retrieve_graph"):
-        key = f"{node.replace('retrieve_', '')}_chunks"
-        return {"chunks": len(output.get(key, []) or [])}
+    if node == "retrieve_channels":
+        return {
+            "vector_chunks": len(output.get("vector_chunks", []) or []),
+            "keyword_chunks": len(output.get("keyword_chunks", []) or []),
+            "graph_chunks": len(output.get("graph_chunks", []) or []),
+        }
     if node == "fuse_and_rerank":
         return {
             "fused": len(output.get("fused_chunks", []) or []),

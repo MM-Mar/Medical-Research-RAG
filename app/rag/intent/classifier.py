@@ -67,6 +67,21 @@ class IntentClassifier:
                     )
         return IntentResult(kind=IntentKind.FACT_QUERY, confidence=0.5)
 
+    def _parse_result(self, content: str) -> IntentResult:
+        import json
+        content = content.strip()
+        if content.startswith('`'):
+            content = content.split('\n', 1)[-1].rsplit('`', 1)[0]
+        data = json.loads(content)
+        kind = IntentKind(data.get('kind', 'unknown'))
+        return IntentResult(
+            kind=kind,
+            confidence=0.8,
+            needs_multi_hop=data.get('needs_multi_hop', False),
+            is_medical=data.get('is_medical', True),
+            raw=content,
+        )
+
     def classify(self, question: str) -> IntentResult:
         if not self._has_llm():
             return self._fallback_classify(question)
@@ -77,20 +92,35 @@ class IntentClassifier:
 
         try:
             response = self._llm.invoke(prompt)
-            import json
             content = response.content if hasattr(response, 'content') else str(response)
-            content = content.strip()
-            if content.startswith('`'):
-                content = content.split('\n', 1)[-1].rsplit('`', 1)[0]
-            data = json.loads(content)
-            kind = IntentKind(data.get('kind', 'unknown'))
-            return IntentResult(
-                kind=kind,
-                confidence=0.8,
-                needs_multi_hop=data.get('needs_multi_hop', False),
-                is_medical=data.get('is_medical', True),
-                raw=content,
-            )
+            return self._parse_result(content)
         except Exception as e:
             logger.warning(f'LLM classify failed: {e}, using fallback')
+            return self._fallback_classify(question)
+
+    async def _ahas_llm(self) -> bool:
+        if self._llm_available is not None:
+            return self._llm_available
+        try:
+            self._llm = get_llm()
+            await self._llm.ainvoke_prompt(system='', user='test')
+            self._llm_available = True
+        except Exception as e:
+            logger.info(f'LLM not available ({type(e).__name__}), using keyword fallback')
+            self._llm_available = False
+        return self._llm_available
+
+    async def aclassify(self, question: str) -> IntentResult:
+        if not await self._ahas_llm():
+            return self._fallback_classify(question)
+
+        prompt = f'''分析用户问题的意图，返回 JSON：
+{{"kind": "fact_query/multi_hop/review/comparison/out_of_domain/high_risk/chat", "needs_multi_hop": true/false, "is_medical": true/false}}
+问题：{question}'''
+
+        try:
+            content = await self._llm.ainvoke_prompt(system='', user=prompt)
+            return self._parse_result(content)
+        except Exception as e:
+            logger.warning(f'LLM aclassify failed: {e}, using fallback')
             return self._fallback_classify(question)
