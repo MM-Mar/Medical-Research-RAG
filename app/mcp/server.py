@@ -106,9 +106,59 @@ def check_medical_guard(question: str) -> str:
     return json.dumps({
         'decision': result.decision,
         'message': result.message,
-        'risk_keywords': result.risk_keywords,
-        'matched_terms': result.matched_terms,
+        'matched_keywords': result.matched_keywords,
     }, ensure_ascii=False, indent=2)
+
+
+@mcp.resource("medical://{term}/terms")
+def get_term_synonyms(term: str) -> str:
+    """术语同义词资源：medical://PD/terms"""
+    normalizer = get_normalizer()
+    _, resolved = normalizer.normalize(term)
+    if not resolved:
+        return json.dumps({"term": term, "synonyms": []}, ensure_ascii=False)
+    return json.dumps(
+        {
+            "term": term,
+            "standard": resolved[0].standard,
+            "entity_type": resolved[0].entity_type,
+            "synonyms": [r.alias for r in resolved],
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+
+@mcp.resource("medical://disease/{name}/genetic-links")
+def get_genetic_links(name: str) -> str:
+    """疾病-基因关联资源：medical://disease/帕金森/genetic-links"""
+    from app.rag.medical.graph_search import MedicalGraphSearch
+
+    search = MedicalGraphSearch()
+    chunks = search.search_by_entity(name, "disease")
+    return json.dumps(
+        {
+            "disease": name,
+            "graph_available": search.available,
+            "results": [{"text": c.text, "doc_name": c.doc_name, "graph_path": c.graph_path} for c in chunks],
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+
+
+@mcp.prompt()
+def eligibility_criteria_parser(raw_text: str) -> str:
+    """纳排条件解析 Prompt 模板。"""
+    return f"""你是临床研究纳排条件解析专家。请从以下文本中逐条提取纳排条件：
+
+{raw_text}
+
+请按以下结构输出：
+1. 每条条件独立成项
+2. 标注"纳入"或"排除"
+3. 标注对应的医学术语（如疾病名、基因名、蛋白名）
+4. 如果有数值指标，结构化提取（名称 + 阈值）"""
 
 
 if __name__ == '__main__':
