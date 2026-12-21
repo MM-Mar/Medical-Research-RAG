@@ -1,4 +1,6 @@
 from __future__ import annotations
+import asyncio
+import concurrent.futures
 from typing import Any, AsyncIterator
 from langgraph.graph import StateGraph, END, START
 from langgraph.checkpoint.memory import MemorySaver
@@ -16,7 +18,10 @@ def _should_generate(state: RagState) -> str:
 
 
 def build_rag_graph(nodes: RagNodes | None = None) -> Any:
-    """构建 RAG LangGraph StateGraph —— 显式编排 9 节点 + 条件边"""
+    """构建 RAG LangGraph StateGraph —— 显式编排 7 节点 + 条件边
+
+    检索三通道收敛到单个 async 节点 retrieve_channels，内部用 asyncio.gather 并发召回
+    """
 
     nodes = nodes or RagNodes()
 
@@ -25,9 +30,7 @@ def build_rag_graph(nodes: RagNodes | None = None) -> Any:
     graph.add_node('normalize_and_classify', nodes.normalize_and_classify)
     graph.add_node('guard_check', nodes.guard_check)
     graph.add_node('rewrite_query', nodes.rewrite_query)
-    graph.add_node('retrieve_vector', nodes.retrieve_vector)
-    graph.add_node('retrieve_keyword', nodes.retrieve_keyword)
-    graph.add_node('retrieve_graph', nodes.retrieve_graph)
+    graph.add_node('retrieve_channels', nodes.retrieve_channels)
     graph.add_node('fuse_and_rerank', nodes.fuse_and_rerank)
     graph.add_node('generate_answer', nodes.generate_answer)
 
@@ -39,11 +42,8 @@ def build_rag_graph(nodes: RagNodes | None = None) -> Any:
         'generate': 'generate_answer',
     })
 
-    graph.add_edge('rewrite_query', 'retrieve_vector')
-    graph.add_edge('rewrite_query', 'retrieve_keyword')
-    graph.add_edge('rewrite_query', 'retrieve_graph')
-
-    graph.add_edge(['retrieve_vector', 'retrieve_keyword', 'retrieve_graph'], 'fuse_and_rerank')
+    graph.add_edge('rewrite_query', 'retrieve_channels')
+    graph.add_edge('retrieve_channels', 'fuse_and_rerank')
 
     graph.add_conditional_edges('fuse_and_rerank', _should_generate, {
         'generate': 'generate_answer',
@@ -68,34 +68,35 @@ class RAGService:
     def __init__(self) -> None:
         self.graph = build_rag_graph()
 
-    def query(self, question: str, thread_id: str | None = None, user_id: str | None = None) -> dict[str, Any]:
-        config = {'configurable': {'thread_id': thread_id or 'default'}}
-        state: RagState = {
+    @staticmethod
+    def _build_state(question: str, thread_id: str | None, user_id: str | None) -> RagState:
+        return {
             'question': question,
             'thread_id': thread_id,
             'user_id': user_id,
             'history_summary': '',
         }
-        result = self.graph.invoke(state, config)
-        return result
+
+    def query(self, question: str, thread_id: str | None = None, user_id: str | None = None) -> dict[str, Any]:
+        """同步入口 —— 供 MCP / Agent 工具 / 评测脚本调用，内部走异步图"""
+        config = {'configurable': {'thread_id': thread_id or 'default'}}
+        state = self._build_state(question, thread_id, user_id)
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            return asyncio.run(self.graph.ainvoke(state, config))
+        # 已在事件循环内（如 FastAPI async 端点误调同步入口）：另起线程跑独立事件循环
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(asyncio.run, self.graph.ainvoke(state, config)).result()
 
     async def aquery(self, question: str, thread_id: str | None = None, user_id: str | None = None) -> dict[str, Any]:
         config = {'configurable': {'thread_id': thread_id or 'default'}}
-        state: RagState = {
-            'question': question,
-            'thread_id': thread_id,
-            'user_id': user_id,
-            'history_summary': '',
-        }
+        state = self._build_state(question, thread_id, user_id)
         result = await self.graph.ainvoke(state, config)
         return result
 
     async def stream(self, question: str, thread_id: str | None = None) -> AsyncIterator[dict[str, Any]]:
         config = {'configurable': {'thread_id': thread_id or 'default'}}
-        state: RagState = {
-            'question': question,
-            'thread_id': thread_id,
-            'history_summary': '',
-        }
+        state = self._build_state(question, thread_id, None)
         async for event in self.graph.astream_events(state, config, version='v2'):
             yield event
