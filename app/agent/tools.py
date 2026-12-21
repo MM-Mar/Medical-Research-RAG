@@ -60,10 +60,10 @@ def search_literature(disease: str, gene: str | None = None) -> str:
         answer = result.get('answer', '')
         citations = result.get('citations', [])
         if citations:
-            pmids = set()
+            pmids: set[str] = set()
             for c in citations:
-                pmids.update(c.get('pmids', []))
-            return f"{answer}\n\n相关 PMID: {', '.join(sorted(str(p) for p in pmids[:10]))}"
+                pmids.update(str(p) for p in c.get('pmids', []) or [])
+            return f"{answer}\n\n相关 PMID: {', '.join(sorted(pmids)[:10])}"
         return answer
     except Exception as e:
         logger.error(f'search_literature failed: {e}')

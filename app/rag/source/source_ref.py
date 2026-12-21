@@ -135,7 +135,7 @@ class CitationContextEnricher:
     内部 doc_id 不会暴露给模型。
     """
 
-    CONTENT_TAG = re.compile(r'(?m)^<content([^>]*) data-ragent-doc-id="([^"]*)">$')
+    CONTENT_TAG = re.compile(r'(?m)^<content([^>]*?) data-ragent-doc-id="([^"]*)"([^>]*)>$')
 
     def enrich(self, kb_context: str, sources: list[SourceRef]) -> str:
         index_by_doc_id = {s.source_id: i for i, s in enumerate(sources, start=1)}
@@ -149,10 +149,10 @@ class CitationContextEnricher:
             return ""
 
         def _repl(match: re.Match) -> str:
-            attrs, doc_id = match.group(1), match.group(2)
+            attrs_before, doc_id, attrs_after = match.group(1), match.group(2), match.group(3)
             idx = index_by_doc_id.get(doc_id)
             if idx is None:
-                return f"<content{attrs}>"
-            return f'<content{attrs} ref="{idx}">'
+                return f"<content{attrs_before}{attrs_after}>"
+            return f'<content{attrs_before} ref="{idx}"{attrs_after}>'
 
         return self.CONTENT_TAG.sub(_repl, kb_context)
