@@ -81,10 +81,19 @@ class DatabaseSettings(BaseSettings):
     db_name: str = "medical_rag"
     db_user: str = "postgres"
     db_password: str = ""
+    sqlite_fallback: str = "./data/medical_rag.db"
 
     @property
     def database_url(self) -> str:
-        return f"postgresql://{self.db_user}:{self.db_password}@{self.db_host}:{self.db_port}/{self.db_name}"
+        import os
+
+        override = os.environ.get("DATABASE_URL", "").strip()
+        if override:
+            return override
+        return (
+            f"postgresql://{self.db_user}:{self.db_password}"
+            f"@{self.db_host}:{self.db_port}/{self.db_name}"
+        )
 
 
 class RedisSettings(BaseSettings):
