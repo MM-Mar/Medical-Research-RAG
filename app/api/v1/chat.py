@@ -1,11 +1,14 @@
 from __future__ import annotations
+from typing import Any
 from uuid import uuid4
 from fastapi import APIRouter, HTTPException, Request
 from sse_starlette.sse import EventSourceResponse
 
 from app.api.deps import arun_chat, get_agent_service, get_rag_service
 from app.api.schemas import ChatRequest, ChatResponse
+from app.core.framework import get_stream_task_manager
 from app.infra.logger import logger
+from app.rag.service.cancellation import with_cancellation
 from app.rag.service.stream_pipeline import stream_agent_events, stream_rag_events
 
 router = APIRouter(tags=["chat"])
@@ -37,6 +40,19 @@ async def chat_stream(req: ChatRequest, request: Request):
     await _enforce_rate_limit(request, req.user_id or "anonymous")
     thread_id = req.thread_id or uuid4().hex
     config = {"configurable": {"thread_id": thread_id}}
+    task_id = request.headers.get("x-task-id") or uuid4().hex
+    get_stream_task_manager().register(task_id, req.user_id)
+
+    from app.rag.memory import get_memory_service
+
+    history_summary = ""
+    try:
+        messages = get_memory_service().load(thread_id, req.user_id)
+        history_summary = "\n".join(
+            m.content for m in messages if getattr(m, "role", None) and m.role.value == "system"
+        )
+    except Exception:
+        history_summary = ""
 
     if req.use_agent:
         graph = get_agent_service().graph
@@ -48,15 +64,23 @@ async def chat_stream(req: ChatRequest, request: Request):
             "thread_id": thread_id,
             "user_id": req.user_id,
         }
-        generator = stream_agent_events(graph, state, config)
+        generator: Any = stream_agent_events(graph, state, config)
     else:
         graph = get_rag_service().graph
         state = {
             "question": req.query,
             "thread_id": thread_id,
             "user_id": req.user_id,
-            "history_summary": "",
+            "history_summary": history_summary,
         }
         generator = stream_rag_events(graph, state, config)
 
-    return EventSourceResponse(generator)
+    return EventSourceResponse(with_cancellation(task_id, generator))
+
+
+@router.post("/chat/cancel/{task_id}")
+async def cancel_stream(task_id: str, request: Request) -> dict:
+    """取消进行中的 SSE 任务 —— 对标 Java StreamTaskManager。"""
+    user_id = request.headers.get("x-user-id")
+    ok = get_stream_task_manager().cancel(task_id, user_id)
+    return {"task_id": task_id, "cancelled": ok}
