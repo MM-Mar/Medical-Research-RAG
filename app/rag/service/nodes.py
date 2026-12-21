@@ -1,4 +1,5 @@
 ﻿from __future__ import annotations
+import asyncio
 from typing import Any
 from app.rag.service.state import RagState
 from app.rag.medical.normalizer import get_normalizer
@@ -15,7 +16,7 @@ from app.infra.logger import logger
 
 
 class RagNodes:
-    """LangGraph 节点集合 —— 每个方法对应一个 StateGraph 节点"""
+    """LangGraph 节点集合 —— 每个 async 方法对应一个 StateGraph 节点"""
 
     def __init__(self) -> None:
         self.normalizer = get_normalizer()
@@ -71,11 +72,11 @@ class RagNodes:
             self._reranker = get_rerank()
         return self._reranker
 
-    def normalize_and_classify(self, state: RagState) -> RagState:
+    async def normalize_and_classify(self, state: RagState) -> RagState:
         question = state['question']
         norm_text, resolved = self.normalizer.normalize(question)
         logger.info(f'[node.normalize] {question} -> {norm_text}, terms={len(resolved)}')
-        intent = self.intent_cls.classify(norm_text)
+        intent = await self.intent_cls.aclassify(norm_text)
         logger.info(f'[node.intent] kind={intent.kind.value}, conf={intent.confidence:.2f}, multi_hop={intent.needs_multi_hop}')
         return {
             'normalized_question': norm_text,
@@ -83,7 +84,7 @@ class RagNodes:
             'intent': intent,
         }
 
-    def guard_check(self, state: RagState) -> RagState:
+    async def guard_check(self, state: RagState) -> RagState:
         question = state.get('normalized_question', state['question'])
         guard = self.guard.check(question, has_evidence=True)
         logger.info(f'[node.guard] decision={guard.decision}')
@@ -95,13 +96,13 @@ class RagNodes:
             'answer': guard.message or '',
         }
 
-    def rewrite_query(self, state: RagState) -> RagState:
+    async def rewrite_query(self, state: RagState) -> RagState:
         if state.get('skip_retrieval'):
             return {}
         question = state.get('normalized_question', state['question'])
         intent = state.get('intent')
         needs_multi = intent.needs_multi_hop if hasattr(intent, 'needs_multi_hop') else False
-        subs = self.rewriter.rewrite(
+        subs = await self.rewriter.arewrite(
             question,
             history_summary=state.get('history_summary', ''),
             force=needs_multi,
@@ -109,42 +110,65 @@ class RagNodes:
         logger.info(f'[node.rewrite] {subs.original} -> {subs.sub_queries}')
         return {'sub_queries': subs.sub_queries}
 
-    def retrieve_vector(self, state: RagState) -> RagState:
-        if state.get('skip_retrieval'):
-            return {}
-        all_chunks = []
-        for sq in state.get('sub_queries', [state.get('normalized_question', state['question'])]):
-            chunks = self.vector.retrieve(sq)
-            all_chunks.extend(chunks)
-        logger.info(f'[node.retrieve_vector] {len(all_chunks)} chunks')
-        return {'vector_chunks': all_chunks}
+    # ==================== 三通道并发召回（asyncio.gather） ====================
 
-    def retrieve_keyword(self, state: RagState) -> RagState:
-        if state.get('skip_retrieval'):
-            return {}
-        all_chunks = []
-        for sq in state.get('sub_queries', [state.get('normalized_question', state['question'])]):
-            chunks = self.keyword.retrieve(sq)
-            all_chunks.extend(chunks)
-        logger.info(f'[node.retrieve_keyword] {len(all_chunks)} chunks')
-        return {'keyword_chunks': all_chunks}
+    async def _retrieve_vector(self, sub_queries: list[str]) -> list:
+        chunks: list = []
+        for sq in sub_queries:
+            chunks.extend(await asyncio.to_thread(self.vector.retrieve, sq))
+        return chunks
 
-    def retrieve_graph(self, state: RagState) -> RagState:
-        if state.get('skip_retrieval'):
-            return {}
-        resolved = state.get('resolved_terms', [])
-        all_chunks = []
+    async def _retrieve_keyword(self, sub_queries: list[str]) -> list:
+        chunks: list = []
+        for sq in sub_queries:
+            chunks.extend(await asyncio.to_thread(self.keyword.retrieve, sq))
+        return chunks
+
+    async def _retrieve_graph(self, resolved: list) -> list:
+        chunks: list = []
         for term in resolved:
-            if term.entity_type in ('disease', 'drug', 'gene'):
-                try:
-                    chunks = self.graph_search.search_by_entity(term.standard, term.entity_type)
-                    all_chunks.extend(chunks)
-                except Exception as e:
-                    logger.warning(f'Graph search failed for {term.standard}: {e}')
-        logger.info(f'[node.retrieve_graph] {len(all_chunks)} chunks from {len(resolved)} entities')
-        return {'graph_chunks': all_chunks}
+            if term.entity_type not in ('disease', 'drug', 'gene'):
+                continue
+            try:
+                chunks.extend(
+                    await asyncio.to_thread(self.graph_search.search_by_entity, term.standard, term.entity_type)
+                )
+            except Exception as e:
+                logger.warning(f'Graph search failed for {term.standard}: {e}')
+        return chunks
 
-    def fuse_and_rerank(self, state: RagState) -> RagState:
+    async def retrieve_channels(self, state: RagState) -> RagState:
+        if state.get('skip_retrieval'):
+            return {}
+        sub_queries = state.get('sub_queries') or [state.get('normalized_question', state['question'])]
+        resolved = state.get('resolved_terms', [])
+
+        vector_res, keyword_res, graph_res = await asyncio.gather(
+            self._retrieve_vector(sub_queries),
+            self._retrieve_keyword(sub_queries),
+            self._retrieve_graph(resolved),
+            return_exceptions=True,
+        )
+
+        def _unwrap(name: str, result: Any) -> list:
+            if isinstance(result, BaseException):
+                logger.warning(f'[node.retrieve] {name} channel failed: {result}')
+                return []
+            return result
+
+        vector_chunks = _unwrap('vector', vector_res)
+        keyword_chunks = _unwrap('keyword', keyword_res)
+        graph_chunks = _unwrap('medical-graph', graph_res)
+        logger.info(
+            f'[node.retrieve] vector={len(vector_chunks)} keyword={len(keyword_chunks)} graph={len(graph_chunks)}'
+        )
+        return {
+            'vector_chunks': vector_chunks,
+            'keyword_chunks': keyword_chunks,
+            'graph_chunks': graph_chunks,
+        }
+
+    async def fuse_and_rerank(self, state: RagState) -> RagState:
         if state.get('skip_retrieval'):
             return {}
         channel_results = {
@@ -154,7 +178,9 @@ class RagNodes:
         }
         fused = self.fusion.fuse(channel_results, top_k=15)
         if fused:
-            reranked = self.reranker.rerank(state.get('normalized_question', state['question']), fused, top_n=10)
+            reranked = await asyncio.to_thread(
+                self.reranker.rerank, state.get('normalized_question', state['question']), fused, 10
+            )
         else:
             reranked = []
         logger.info(f'[node.fuse] fused={len(fused)} -> reranked={len(reranked)}')
@@ -172,7 +198,7 @@ class RagNodes:
                 }
         return {'fused_chunks': fused, 'reranked_chunks': reranked}
 
-    def generate_answer(self, state: RagState) -> RagState:
+    async def generate_answer(self, state: RagState) -> RagState:
         if state.get('skip_generation'):
             return {}
         chunks = state.get('reranked_chunks', state.get('fused_chunks', []))
@@ -180,7 +206,7 @@ class RagNodes:
         history = state.get('history_summary', '')
         if not chunks:
             return {'answer': '抱歉，我的知识库中暂未找到相关证据。'}
-        answer = self.generator.generate(question, chunks, history)
+        answer = await self.generator.agenerate(question, chunks, history)
         logger.info(f'[node.generate] answer len={len(answer)}')
         citations = []
         for i, c in enumerate(chunks[:8], start=1):
@@ -192,4 +218,3 @@ class RagNodes:
                 'graph_path': c.graph_path,
             })
         return {'answer': answer, 'citations': citations}
-

@@ -46,18 +46,35 @@ class QueryRewriter:
         prompt = REWRITE_PROMPT.format(question=question, history_summary=history_summary or '无')
         try:
             raw = self.llm.invoke_prompt(system='你是医学查询改写专家。只输出 JSON 数组。', user=prompt)
-            import re as _re
-            import json as _json
-            m = _re.search(r'\[.*\]', raw, _re.DOTALL)
-            if m:
-                subs = _json.loads(m.group())
-                subs = [s for s in subs if isinstance(s, str) and s.strip()]
-                if subs:
-                    return RewriteResult(original=question, sub_queries=subs[:self.max_sub], should_rewrite=True)
+            parsed = self._parse_sub_queries(raw)
+            if parsed:
+                return RewriteResult(original=question, sub_queries=parsed[:self.max_sub], should_rewrite=True)
         except Exception as e:
             logger.warning(f'Query rewrite failed: {e}')
 
         return RewriteResult(original=question, sub_queries=[question], should_rewrite=False)
 
-    async def arewrite(self, question: str, history_summary: str = '') -> RewriteResult:
-        return self.rewrite(question, history_summary)
+    @staticmethod
+    def _parse_sub_queries(raw: str) -> list[str]:
+        import re as _re
+        import json as _json
+        m = _re.search(r'\[.*\]', raw, _re.DOTALL)
+        if not m:
+            return []
+        subs = _json.loads(m.group())
+        return [s for s in subs if isinstance(s, str) and s.strip()]
+
+    async def arewrite(self, question: str, history_summary: str = '', force: bool = False) -> RewriteResult:
+        if not force and len(question) < 15 and '?' not in question and '？' not in question:
+            return RewriteResult(original=question, sub_queries=[question], should_rewrite=False)
+
+        prompt = REWRITE_PROMPT.format(question=question, history_summary=history_summary or '无')
+        try:
+            raw = await self.llm.ainvoke_prompt(system='你是医学查询改写专家。只输出 JSON 数组。', user=prompt)
+            parsed = self._parse_sub_queries(raw)
+            if parsed:
+                return RewriteResult(original=question, sub_queries=parsed[:self.max_sub], should_rewrite=True)
+        except Exception as e:
+            logger.warning(f'Async query rewrite failed: {e}')
+
+        return RewriteResult(original=question, sub_queries=[question], should_rewrite=False)
