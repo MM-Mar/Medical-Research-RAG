@@ -5,7 +5,7 @@
 ## 检索指标（Hit@5 / Recall@5 / MRR@5）
 
 评测集：`tests/eval/eval_dataset.json`（5 条神经退行性疾病问题）
-检索通道：向量（Chroma + HashingEmbeddings）+ 关键词通道
+检索通道：向量（Chroma + HashingEmbeddings）+ 关键词通道（+ 图谱通道，见对比实验）
 
 | 指标 | 数值 |
 |------|------|
@@ -13,15 +13,21 @@
 | Recall@5 | 1.00 |
 | MRR@5 | 0.90 |
 
-## 对比实验：仅向量 vs 向量+关键词（`scripts/eval_ablation.py`）
+## 对比实验：单路 vs 双路 vs 三通道（`scripts/eval_ablation.py`）
+
+语料：5 篇原始文档 + 9 篇从 yiliaoRAG 迁移的神经疾病知识库文档（共 14 篇 / 33 chunks）
 
 | 配置 | Hit@5 | Recall@5 | MRR@5 |
 |------|-------|----------|-------|
-| 仅向量 | 1.00 | 1.00 | 0.90 |
-| 向量 + 关键词（RRF） | 1.00 | 1.00 | 0.90 |
+| 仅向量 | 1.00 | 0.90 | 0.90 |
+| 向量 + 关键词（RRF） | 1.00 | 0.90 | 0.90 |
+| 向量 + 关键词 + 医学图谱（RRF） | 1.00 | **1.00** | **1.00** |
+| 三通道 vs 仅向量 提升 | 0.00 | **+0.10** | **+0.10** |
 
-> 注：5 篇文档的小语料下向量通道已满分，双路提升空间为 0。关键词通道此前因中文长句被当成
-> 单个 token 导致 5 条问题仅 1 条有召回，已修复（见 BAD_CASES #19），修复后 5/5 均有召回。
+> 注：图谱通道在 Neo4j 不可用时降级到本地图谱（`data/medical_graph.json`，从 yiliaoRAG
+> `neo4j_import/neuro_kg.cypher` 迁移的 62 节点 / 77 关系）。图谱命中会把疾病/基因/药物实体
+> 映射回对应文档，因此三通道融合在 Recall@5 和 MRR@5 上各提升 10pp。
+> 关键词通道此前因中文长句被当成单个 token 导致 5 条问题仅 1 条有召回，已修复（见 BAD_CASES #19）。
 
 ## RAGAS 四维度（官方 ragas 0.4.4，backend=official）
 
@@ -51,7 +57,7 @@
 
 ## 测试覆盖率
 
-`python -m pytest tests -q --cov=app` → **283 个测试通过，整体覆盖率 89%**。
+`python -m pytest tests -q --cov=app` → **290 个测试通过，整体覆盖率 89%**。
 
 | 模块 | 覆盖率 |
 |------|--------|
@@ -63,8 +69,8 @@
 
 ## 说明
 
-- 当前文档库为 5 篇离线测试文献（帕金森概述、阿尔茨海默概述、左旋多巴机制、LRRK2、PD vs AD）。
+- 当前文档库为 14 篇文献：5 篇精简概述 + 9 篇从 yiliaoRAG 迁移的神经疾病知识库文档（33 chunks）。
 - Embedding 使用确定性 char n-gram 哈希向量（`EMBEDDING_PROVIDER=tfidf`），无需 GPU / 模型下载。
-- Neo4j 未启动时图谱通道自动跳过（降级为空结果），不影响向量 + 关键词通道。
+- Neo4j 未启动时图谱通道降级到本地图谱（`data/medical_graph.json`，62 节点 / 77 关系），不影响向量 + 关键词通道。
 - 生成指标（`SimpleEvaluator`：答案长度、证据存在性、Guard 状态、关键词覆盖率）在 `--run-generation` 下产出到 `data/eval_report.json`。
 - Bad Case 见 [BAD_CASES.md](BAD_CASES.md)。

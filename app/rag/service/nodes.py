@@ -182,6 +182,14 @@ class RagNodes:
             reranked = await asyncio.to_thread(
                 self.reranker.rerank, state.get('normalized_question', state['question']), fused, 10
             )
+            # rerank 截断后图谱证据仍可能被挤出（图谱 chunk 在融合里通常排在末尾），
+            # 这里对图谱通道再做一次保底，保证最终上下文里至少保留图谱命中。
+            kept_ids = {c.id for c in reranked}
+            missing_graph = [
+                c for c in fused if c.source == 'medical-graph' and c.id not in kept_ids
+            ][:2]
+            if missing_graph:
+                reranked = list(reranked[: max(0, len(reranked) - len(missing_graph))]) + missing_graph
         else:
             reranked = []
         logger.info(f'[node.fuse] fused={len(fused)} -> reranked={len(reranked)}')

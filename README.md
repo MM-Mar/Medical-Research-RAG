@@ -70,7 +70,7 @@ app/
 ## 测试与评测
 
 ```bash
-python -m pytest tests -q          # 283 个测试，覆盖率 89%
+python -m pytest tests -q          # 290 个测试，覆盖率 89%
 python -m pytest tests -q --cov=app --cov-report=term  # 覆盖率报告
 python -m alembic upgrade head     # 建表（Alembic 迁移）
 python scripts/eval_runner.py      # Hit@5 / Recall@5 / MRR 检索评测
@@ -87,7 +87,7 @@ python scripts/eval_ttft.py       # 首 token 延迟（TTFT）基准
 - **API**: FastAPI + sse-starlette + Pydantic v2
 - **LLM**: DeepSeek（langchain-deepseek）
 - **向量**: Chroma + 确定性 HashingEmbeddings（离线可跑；可切 BGE-M3）
-- **图谱**: Neo4j（未启动时自动降级）
+- **图谱**: Neo4j（未启动时自动降级到本地图谱 `data/medical_graph.json`）
 - **数据库**: PostgreSQL / SQLite fallback + SQLAlchemy 2.0
 - **缓存**: Redis（未启动时自动降级）
 

@@ -171,3 +171,34 @@ async def test_generate_answer_no_chunks():
     nodes = RagNodes()
     out = await nodes.generate_answer({"question": "q", "normalized_question": "q", "reranked_chunks": []})
     assert "暂未找到" in out["answer"]
+
+
+@pytest.mark.asyncio
+async def test_fuse_and_rerank_graph_reserved_after_rerank():
+    """rerank 截断后图谱证据仍应保留（保底 2 条），避免图谱通道白跑。"""
+    import app.infra.rerank as rerank_mod
+
+    nodes = RagNodes()
+    nodes._reranker = type(
+        "R", (), {"rerank": lambda self, q, c, top_n=10: c[:top_n]}
+    )()
+    vector_chunks = [
+        RetrievedChunk(id=f"v{i}", text=f"向量{i}", score=0.9, source="vector", doc_name="d", doc_id=f"d{i}")
+        for i in range(15)
+    ]
+    graph_chunk = RetrievedChunk(
+        id="g1", text="图谱: 帕金森 CAUSES 静止性震颤", score=0.65,
+        source="medical-graph", doc_name="graph:local:帕金森", doc_id="local_graph:帕金森",
+    )
+    out = await nodes.fuse_and_rerank(
+        {
+            "question": "帕金森症状",
+            "normalized_question": "帕金森症状",
+            "vector_chunks": vector_chunks,
+            "keyword_chunks": [],
+            "graph_chunks": [graph_chunk],
+            "guard_result": GuardResult(decision="pass"),
+        }
+    )
+    sources = [c.source for c in out["reranked_chunks"]]
+    assert "medical-graph" in sources
