@@ -46,6 +46,7 @@ class AgentTrace:
         self.spans: list[TraceSpan] = []
         self.rounds: int = 0
         self.path: list[str] = []
+        self.attributes: dict[str, Any] = {}
 
     def start_span(self, name: str, node: str | None = None, **attributes: Any) -> TraceSpan:
         import time
@@ -78,6 +79,7 @@ class AgentTrace:
             "rounds": self.rounds,
             "path": list(self.path),
             "spans": [s.to_dict() for s in self.spans],
+            "attributes": dict(self.attributes),
         }
 
 
