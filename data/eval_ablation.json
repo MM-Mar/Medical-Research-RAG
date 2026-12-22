@@ -1,0 +1,163 @@
+{
+  "vector_only": {
+    "hit@k": 1.0,
+    "recall@k": 1.0,
+    "mrr@k": 0.9,
+    "count": 5
+  },
+  "vector_plus_keyword": {
+    "hit@k": 1.0,
+    "recall@k": 1.0,
+    "mrr@k": 0.9,
+    "count": 5
+  },
+  "delta": {
+    "hit@k": 0.0,
+    "recall@k": 0.0,
+    "mrr@k": 0.0
+  },
+  "samples": {
+    "vector_only": [
+      {
+        "question": "帕金森病的主要症状有哪些？",
+        "ranked_doc_ids": [
+          "parkinsons_overview",
+          "pd_vs_ad",
+          "lrrk2_pd",
+          "alzheimers_overview",
+          "levodopa_mechanism"
+        ],
+        "relevant_doc_ids": [
+          "parkinsons_overview",
+          "pd_vs_ad"
+        ]
+      },
+      {
+        "question": "左旋多巴治疗帕金森的作用机制",
+        "ranked_doc_ids": [
+          "levodopa_mechanism",
+          "pd_vs_ad",
+          "parkinsons_overview",
+          "alzheimers_overview",
+          "lrrk2_pd"
+        ],
+        "relevant_doc_ids": [
+          "levodopa_mechanism",
+          "parkinsons_overview"
+        ]
+      },
+      {
+        "question": "LRRK2 基因突变与帕金森的关系",
+        "ranked_doc_ids": [
+          "lrrk2_pd",
+          "parkinsons_overview",
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "levodopa_mechanism"
+        ],
+        "relevant_doc_ids": [
+          "lrrk2_pd"
+        ]
+      },
+      {
+        "question": "阿尔茨海默病和帕金森病有什么区别？",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "lrrk2_pd",
+          "levodopa_mechanism"
+        ],
+        "relevant_doc_ids": [
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "parkinsons_overview"
+        ]
+      },
+      {
+        "question": "阿尔茨海默病有哪些主要特征？",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "lrrk2_pd",
+          "levodopa_mechanism"
+        ],
+        "relevant_doc_ids": [
+          "alzheimers_overview"
+        ]
+      }
+    ],
+    "dual": [
+      {
+        "question": "帕金森病的主要症状有哪些？",
+        "ranked_doc_ids": [
+          "parkinsons_overview",
+          "pd_vs_ad",
+          "lrrk2_pd",
+          "alzheimers_overview",
+          "levodopa_mechanism"
+        ],
+        "relevant_doc_ids": [
+          "parkinsons_overview",
+          "pd_vs_ad"
+        ]
+      },
+      {
+        "question": "左旋多巴治疗帕金森的作用机制",
+        "ranked_doc_ids": [
+          "levodopa_mechanism",
+          "pd_vs_ad",
+          "parkinsons_overview",
+          "alzheimers_overview",
+          "lrrk2_pd"
+        ],
+        "relevant_doc_ids": [
+          "levodopa_mechanism",
+          "parkinsons_overview"
+        ]
+      },
+      {
+        "question": "LRRK2 基因突变与帕金森的关系",
+        "ranked_doc_ids": [
+          "lrrk2_pd",
+          "parkinsons_overview",
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "levodopa_mechanism"
+        ],
+        "relevant_doc_ids": [
+          "lrrk2_pd"
+        ]
+      },
+      {
+        "question": "阿尔茨海默病和帕金森病有什么区别？",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "lrrk2_pd",
+          "levodopa_mechanism"
+        ],
+        "relevant_doc_ids": [
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "parkinsons_overview"
+        ]
+      },
+      {
+        "question": "阿尔茨海默病有哪些主要特征？",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "lrrk2_pd",
+          "levodopa_mechanism"
+        ],
+        "relevant_doc_ids": [
+          "alzheimers_overview"
+        ]
+      }
+    ]
+  }
+}
