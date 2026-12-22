@@ -38,3 +38,4 @@
 | 21 | 图谱通道有结果但进不了最终上下文 | RRF 融合后图谱 chunk 排 16-17 名，被 `top_k=15` 截掉；rerank `top_n=10` 再次截掉 | `RRFusion` 增加图谱保底 2 条；`fuse_and_rerank` 在 rerank 后对图谱通道再保底 |
 | 22 | 实体本身（帕金森/LRRK2）无法解析出实体 | `normalize()` 在 `alias == standard` 时跳过，不产出 `ResolvedTerm`，图谱通道无实体可查 | 身份别名也产出 ResolvedTerm（去重 standard） |
 | 23 | 图谱通道始终空结果（无 Neo4j） | Neo4j 不可用时直接返回 `[]` | 新增 `LocalMedicalGraph`（data/medical_graph.json，62 节点/77 关系），Neo4j 不可用时降级 |
+| 24 | 扩到 12 条评测集后 Hit@5 从 1.0 降到 0.92 | HashingEmbeddings（char n-gram）对中文长实体区分力弱：「多系统萎缩有哪些临床类型和表现？」的 MSA 文档向量排第 4-10，pd_vs_ad/AD overview 反而更高（0.39/0.36 vs 0.33） | 属无 BGE-M3 的离线降级局限；三通道融合已把 Recall/MRR 拉回 0.917/0.875，待有模型缓存后切 `EMBEDDING_PROVIDER=local` |

@@ -1,47 +1,96 @@
 {
   "summary": {
-    "count": 5,
-    "ttft_avg_s": 3.698,
-    "ttft_max_s": 10.544,
-    "ttft_min_s": 1.602,
-    "total_avg_s": 8.744,
-    "within_3s": 4
+    "count": 12,
+    "ttft_avg_s": 3.894,
+    "ttft_max_s": 14.079,
+    "ttft_min_s": 0.371,
+    "total_avg_s": 6.153,
+    "within_3s": 6
   },
   "rows": [
     {
       "question": "帕金森病的主要症状有哪些？",
-      "ttft_s": 10.544,
-      "total_s": 12.512,
-      "tokens": 296,
-      "answer_len": 514
+      "ttft_s": 14.079,
+      "total_s": 16.172,
+      "tokens": 465,
+      "answer_len": 776
     },
     {
       "question": "左旋多巴治疗帕金森的作用机制",
-      "ttft_s": 2.022,
-      "total_s": 6.161,
-      "tokens": 660,
-      "answer_len": 1106
+      "ttft_s": 1.508,
+      "total_s": 3.835,
+      "tokens": 626,
+      "answer_len": 1051
     },
     {
       "question": "LRRK2 基因突变与帕金森的关系",
-      "ttft_s": 1.602,
-      "total_s": 5.378,
-      "tokens": 549,
-      "answer_len": 922
+      "ttft_s": 7.432,
+      "total_s": 9.967,
+      "tokens": 651,
+      "answer_len": 1112
     },
     {
       "question": "阿尔茨海默病和帕金森病有什么区别？",
-      "ttft_s": 1.905,
-      "total_s": 12.34,
-      "tokens": 1026,
-      "answer_len": 1685
+      "ttft_s": 3.688,
+      "total_s": 6.688,
+      "tokens": 874,
+      "answer_len": 1407
     },
     {
       "question": "阿尔茨海默病有哪些主要特征？",
-      "ttft_s": 2.417,
-      "total_s": 7.33,
-      "tokens": 485,
-      "answer_len": 825
+      "ttft_s": 3.661,
+      "total_s": 6.859,
+      "tokens": 574,
+      "answer_len": 961
+    },
+    {
+      "question": "渐冻症（ALS）的典型症状有哪些？",
+      "ttft_s": 3.956,
+      "total_s": 6.458,
+      "tokens": 515,
+      "answer_len": 876
+    },
+    {
+      "question": "亨廷顿舞蹈症的核心临床表现是什么？",
+      "ttft_s": 6.459,
+      "total_s": 8.033,
+      "tokens": 461,
+      "answer_len": 761
+    },
+    {
+      "question": "路易体痴呆的核心症状和病理特征",
+      "ttft_s": 1.336,
+      "total_s": 3.758,
+      "tokens": 599,
+      "answer_len": 1008
+    },
+    {
+      "question": "多系统萎缩有哪些临床类型和表现？",
+      "ttft_s": 0.371,
+      "total_s": 0.371,
+      "tokens": 0,
+      "answer_len": 68
+    },
+    {
+      "question": "癫痫的主要发作类型有哪些？",
+      "ttft_s": 1.614,
+      "total_s": 3.616,
+      "tokens": 617,
+      "answer_len": 1004
+    },
+    {
+      "question": "多发性硬化的典型症状有哪些？",
+      "ttft_s": 1.222,
+      "total_s": 3.897,
+      "tokens": 597,
+      "answer_len": 1028
+    },
+    {
+      "question": "重症肌无力的临床表现有什么特点？",
+      "ttft_s": 1.399,
+      "total_s": 4.184,
+      "tokens": 882,
+      "answer_len": 1387
     }
   ]
 }
