@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . 2>/dev/null || pip install -e ".[dev]"
+          pip install pytest pytest-asyncio pytest-cov
+
+      - name: Lint (ruff)
+        continue-on-error: true
+        run: |
+          pip install ruff
+          ruff check app scripts tests
+
+      - name: Run tests
+        env:
+          DATABASE_URL: sqlite:///./data/ci_medical_rag.db
+          EMBEDDING_PROVIDER: tfidf
+          EMBEDDING_DIM: "384"
+          RERANK_PROVIDER: noop
+          DEEPSEEK_API_KEY: ""
+        run: python -m pytest tests -q --cov=app --cov-report=term
+
+      - name: Verify migration applies
+        env:
+          DATABASE_URL: sqlite:///./data/ci_migration.db
+        run: python -m alembic upgrade head
