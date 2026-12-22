@@ -47,8 +47,19 @@ def list_files() -> dict:
 
 
 @router.get("/traces")
-def list_traces() -> dict:
-    return {"traces": [], "note": "LangSmith 集成需配置 LANGSMITH_API_KEY"}
+def list_traces(limit: int = 20) -> dict:
+    """最近执行轨迹（本地 Trace 存储；LangSmith 开启时另有云端 trace）。"""
+    from app.core.trace import tracing_status
+    from app.rag.service.trace_hooks import list_traces as _list
+
+    traces = _list(limit=limit)
+    status = tracing_status()
+    return {
+        "traces": traces,
+        "total": len(traces),
+        "langsmith": status,
+        "note": "" if status["enabled"] else "LangSmith 未启用（未配置 LANGSMITH_API_KEY），当前返回本地 Trace",
+    }
 
 
 @router.get("/audit-logs")

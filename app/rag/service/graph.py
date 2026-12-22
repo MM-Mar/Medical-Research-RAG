@@ -102,20 +102,45 @@ class RAGService:
 
         config = trace_config(thread_id, user_id)
         state = self._build_state(question, thread_id, user_id, self._load_history_summary(thread_id, user_id))
+        import time
+
+        t0 = time.time()
         try:
             asyncio.get_running_loop()
         except RuntimeError:
-            return asyncio.run(self.graph.ainvoke(state, config))
+            result = asyncio.run(self.graph.ainvoke(state, config))
+            return self._record_trace(question, result, thread_id, user_id, (time.time() - t0) * 1000)
         # 已在事件循环内（如 FastAPI async 端点误调同步入口）：另起线程跑独立事件循环
         with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-            return pool.submit(asyncio.run, self.graph.ainvoke(state, config)).result()
+            result = pool.submit(asyncio.run, self.graph.ainvoke(state, config)).result()
+        return self._record_trace(question, result, thread_id, user_id, (time.time() - t0) * 1000)
 
     async def aquery(self, question: str, thread_id: str | None = None, user_id: str | None = None) -> dict[str, Any]:
         from app.core.trace import trace_config
 
         config = trace_config(thread_id, user_id)
         state = self._build_state(question, thread_id, user_id, self._load_history_summary(thread_id, user_id))
+        import time
+
+        t0 = time.time()
         result = await self.graph.ainvoke(state, config)
+        return self._record_trace(question, result, thread_id, user_id, (time.time() - t0) * 1000)
+
+    @staticmethod
+    def _record_trace(
+        question: str,
+        result: dict[str, Any],
+        thread_id: str | None,
+        user_id: str | None,
+        latency_ms: float,
+    ) -> dict[str, Any]:
+        """把本次查询的执行路径写入本地 Trace（失败不影响主流程）。"""
+        try:
+            from app.rag.service.trace_hooks import record_rag_trace
+
+            record_rag_trace(question, result, thread_id, user_id, latency_ms)
+        except Exception:
+            pass
         return result
 
     async def stream(self, question: str, thread_id: str | None = None) -> AsyncIterator[dict[str, Any]]:
