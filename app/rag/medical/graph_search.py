@@ -82,12 +82,14 @@ CYpher_TEMPLATES = CYPHER_TEMPLATES
 class MedicalGraphSearch:
     """医学图谱检索通道 —— 对标 Java MedicalGraphSearchChannel。
 
-    按实体类型分发 7 条 Cypher 模板；Neo4j 不可用时快速返回空结果。
+    按实体类型分发 7 条 Cypher 模板；Neo4j 可用时走 Neo4j，
+    否则降级到本地图谱（data/medical_graph.json），保证图谱通道始终有结果。
     """
 
     def __init__(self) -> None:
         self._neo4j = None
         self._templates = CYPHER_TEMPLATES
+        self._local_graph = None
 
     @property
     def neo4j(self):
@@ -98,8 +100,24 @@ class MedicalGraphSearch:
         return self._neo4j
 
     @property
+    def local_graph(self):
+        if self._local_graph is None:
+            from app.rag.medical.local_graph import LocalMedicalGraph
+
+            self._local_graph = LocalMedicalGraph()
+        return self._local_graph
+
+    @property
     def available(self) -> bool:
-        return self.neo4j.is_available
+        return self.neo4j.is_available or self.local_graph.available
+
+    @property
+    def backend(self) -> str:
+        if self.neo4j.is_available:
+            return "neo4j"
+        if self.local_graph.available:
+            return "local"
+        return "none"
 
     def dispatch_by_entity(self, term: ResolvedTerm) -> list[RetrievedChunk]:
         return self.search_by_entity(term.standard, term.entity_type)
@@ -107,9 +125,15 @@ class MedicalGraphSearch:
     def search_by_entity(
         self, entity_name: str, entity_type: str | None = None
     ) -> list[RetrievedChunk]:
-        if not self.available:
-            return []
+        if self.backend == "neo4j":
+            chunks = self._search_neo4j(entity_name, entity_type)
+            if chunks:
+                return chunks
+        return self._search_local(entity_name, entity_type)
 
+    def _search_neo4j(
+        self, entity_name: str, entity_type: str | None = None
+    ) -> list[RetrievedChunk]:
         chunks: list[RetrievedChunk] = []
         for tpl in self._templates:
             if entity_type and tpl.entity_type != entity_type:
@@ -136,5 +160,28 @@ class MedicalGraphSearch:
                 )
             except Exception as e:
                 logger.warning(f"Graph query {tpl.name} failed: {e}")
-        logger.info(f"Graph search {entity_name}({entity_type}): {len(chunks)} chunks")
+        logger.info(f"Graph search (neo4j) {entity_name}({entity_type}): {len(chunks)} chunks")
         return chunks
+
+    def _search_local(
+        self, entity_name: str, entity_type: str | None = None
+    ) -> list[RetrievedChunk]:
+        graph = self.local_graph
+        if not graph.available:
+            return []
+        text = graph.describe(entity_name, depth=1)
+        if not text:
+            return []
+        pmids = graph.citations(entity_name)
+        chunk = RetrievedChunk(
+            id=f"local_graph_{entity_name}",
+            text=text,
+            score=0.65,
+            source="medical-graph",
+            doc_name=f"graph:local:{entity_name}",
+            doc_id=f"local_graph:{entity_name}",
+            pmids=pmids,
+            graph_path=f"local:{entity_name}",
+        )
+        logger.info(f"Graph search (local) {entity_name}({entity_type}): 1 chunk")
+        return [chunk]

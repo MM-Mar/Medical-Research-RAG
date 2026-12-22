@@ -56,3 +56,30 @@ def test_rrf_top_k_and_score_bounds():
 
 def test_rrf_empty():
     assert RRFusion().fuse({}) == []
+
+
+def test_rrf_graph_channel_reserve():
+    """图谱通道结果少，RRF 排名靠后被 vector 挤出 top_k 时，保底进入融合结果。"""
+    fusion = RRFusion(graph_channel_reserve=2)
+    vector_chunks = [_chunk(f"v{i}") for i in range(30)]
+    graph_chunk = RetrievedChunk(
+        id="g1", text="图谱命中", score=0.65, source="medical-graph",
+        doc_name="graph:local:帕金森", doc_id="local_graph:帕金森",
+    )
+    fused = fusion.fuse(
+        {"vector": vector_chunks, "medical-graph": [graph_chunk]}, top_k=5
+    )
+    assert len(fused) == 5
+    assert any(c.source == "medical-graph" for c in fused)
+
+
+def test_rrf_graph_channel_reserve_disabled():
+    # 图谱权重较低时天然排不到前列，关闭保底后不应出现在 top_k
+    fusion = RRFusion(graph_channel_reserve=0, weights={"vector": 1.0, "medical-graph": 0.05})
+    vector_chunks = [_chunk(f"v{i}") for i in range(30)]
+    graph_chunk = RetrievedChunk(
+        id="g1", text="图谱命中", score=0.65, source="medical-graph",
+        doc_name="graph:local:帕金森", doc_id="local_graph:帕金森",
+    )
+    fused = fusion.fuse({"vector": vector_chunks, "medical-graph": [graph_chunk]}, top_k=5)
+    assert all(c.source != "medical-graph" for c in fused)
