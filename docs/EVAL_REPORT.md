@@ -61,7 +61,7 @@
 
 ## 测试覆盖率
 
-`python -m pytest tests -q --cov=app` → **290 个测试通过，整体覆盖率 89%**。
+`python -m pytest tests -q --cov=app` → **294 个测试通过，整体覆盖率 89%**。
 
 | 模块 | 覆盖率 |
 |------|--------|
