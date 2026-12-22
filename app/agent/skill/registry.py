@@ -53,6 +53,8 @@ class AgentSkillCacheManager:
 
     def get_from_cache(self) -> list[AgentSkill] | None:
         try:
+            if not self.redis.available:
+                return None
             val = self.redis.get(self.CACHE_KEY)
             if not val:
                 return None
@@ -63,6 +65,8 @@ class AgentSkillCacheManager:
 
     def save_to_cache(self, skills: list[AgentSkill]) -> None:
         try:
+            if not self.redis.available:
+                return
             self.redis.set(
                 self.CACHE_KEY,
                 json.dumps([s.to_dict() for s in skills], ensure_ascii=False),
@@ -73,6 +77,8 @@ class AgentSkillCacheManager:
 
     def clear_cache(self) -> None:
         try:
+            if not self.redis.available:
+                return
             self.redis.delete(self.CACHE_KEY)
         except Exception:
             pass

@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "count": 5,
+    "ttft_avg_s": 3.698,
+    "ttft_max_s": 10.544,
+    "ttft_min_s": 1.602,
+    "total_avg_s": 8.744,
+    "within_3s": 4
+  },
+  "rows": [
+    {
+      "question": "帕金森病的主要症状有哪些？",
+      "ttft_s": 10.544,
+      "total_s": 12.512,
+      "tokens": 296,
+      "answer_len": 514
+    },
+    {
+      "question": "左旋多巴治疗帕金森的作用机制",
+      "ttft_s": 2.022,
+      "total_s": 6.161,
+      "tokens": 660,
+      "answer_len": 1106
+    },
+    {
+      "question": "LRRK2 基因突变与帕金森的关系",
+      "ttft_s": 1.602,
+      "total_s": 5.378,
+      "tokens": 549,
+      "answer_len": 922
+    },
+    {
+      "question": "阿尔茨海默病和帕金森病有什么区别？",
+      "ttft_s": 1.905,
+      "total_s": 12.34,
+      "tokens": 1026,
+      "answer_len": 1685
+    },
+    {
+      "question": "阿尔茨海默病有哪些主要特征？",
+      "ttft_s": 2.417,
+      "total_s": 7.33,
+      "tokens": 485,
+      "answer_len": 825
+    }
+  ]
+}
