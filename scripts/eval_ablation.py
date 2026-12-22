@@ -34,10 +34,10 @@ async def run_ablation(dataset_path: str = "tests/eval/eval_dataset.json") -> di
     entity_to_doc: dict[str, str] = {
         "帕金森": "parkinsons_overview",
         "阿尔茨海默": "alzheimers_overview",
-        "渐冻症": "amyotrophic_lateral_sclerosis",
-        "路易体痴呆": "dementia_with_lewy_bodies",
-        "多系统萎缩": "multiple_system_atrophy",
-        "亨廷顿舞蹈症": "huntingtons_disease",
+        "渐冻症": "Amyotrophic Lateral Sclerosis",
+        "路易体痴呆": "Dementia with Lewy Bodies",
+        "多系统萎缩": "Multiple System Atrophy",
+        "亨廷顿舞蹈症": "Huntington's disease",
         "LRRK2": "lrrk2_pd",
         "Levodopa": "levodopa_mechanism",
     }

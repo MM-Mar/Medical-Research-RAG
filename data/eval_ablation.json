@@ -1,21 +1,21 @@
 {
   "vector_only": {
-    "hit@k": 1.0,
-    "recall@k": 0.9,
-    "mrr@k": 0.9,
-    "count": 5
+    "hit@k": 0.8333,
+    "recall@k": 0.7917,
+    "mrr@k": 0.6319,
+    "count": 12
   },
   "vector_plus_keyword": {
-    "hit@k": 1.0,
-    "recall@k": 0.9,
-    "mrr@k": 0.9,
-    "count": 5
+    "hit@k": 0.8333,
+    "recall@k": 0.7917,
+    "mrr@k": 0.6319,
+    "count": 12
   },
   "vector_plus_keyword_plus_graph": {
-    "hit@k": 1.0,
-    "recall@k": 1.0,
-    "mrr@k": 1.0,
-    "count": 5
+    "hit@k": 0.9167,
+    "recall@k": 0.9167,
+    "mrr@k": 0.875,
+    "count": 12
   },
   "delta": {
     "hit@k": 0.0,
@@ -23,9 +23,9 @@
     "mrr@k": 0.0
   },
   "delta_triple": {
-    "hit@k": 0.0,
-    "recall@k": 0.1,
-    "mrr@k": 0.1
+    "hit@k": 0.0834,
+    "recall@k": 0.125,
+    "mrr@k": 0.2431
   },
   "samples": {
     "vector_only": [
@@ -35,12 +35,13 @@
           "parkinsons_overview",
           "pd_vs_ad",
           "lrrk2_pd",
-          "Parkinson's disease",
           "alzheimers_overview",
           "Amyotrophic Lateral Sclerosis",
-          "Multiple Sclerosis",
+          "Parkinson's disease",
           "Huntington's disease",
-          "levodopa_mechanism"
+          "levodopa_mechanism",
+          "Dementia with Lewy Bodies",
+          "Epilepsy"
         ],
         "relevant_doc_ids": [
           "parkinsons_overview",
@@ -55,7 +56,8 @@
           "Dementia with Lewy Bodies",
           "Myasthenia Gravis",
           "Epilepsy",
-          "pd_vs_ad"
+          "pd_vs_ad",
+          "Alzheimer's disease"
         ],
         "relevant_doc_ids": [
           "levodopa_mechanism",
@@ -69,7 +71,9 @@
           "Epilepsy",
           "Parkinson's disease",
           "Amyotrophic Lateral Sclerosis",
-          "Multiple Sclerosis"
+          "Alzheimer's disease",
+          "Huntington's disease",
+          "Myasthenia Gravis"
         ],
         "relevant_doc_ids": [
           "lrrk2_pd"
@@ -81,13 +85,13 @@
           "pd_vs_ad",
           "alzheimers_overview",
           "parkinsons_overview",
-          "Parkinson's disease",
           "lrrk2_pd",
           "Huntington's disease",
           "Dementia with Lewy Bodies",
           "Epilepsy",
           "Amyotrophic Lateral Sclerosis",
-          "Alzheimer's disease"
+          "Alzheimer's disease",
+          "Parkinson's disease"
         ],
         "relevant_doc_ids": [
           "pd_vs_ad",
@@ -101,15 +105,119 @@
           "pd_vs_ad",
           "alzheimers_overview",
           "Huntington's disease",
-          "Parkinson's disease",
           "Amyotrophic Lateral Sclerosis",
           "Alzheimer's disease",
           "Dementia with Lewy Bodies",
           "Epilepsy",
-          "Myasthenia Gravis"
+          "Myasthenia Gravis",
+          "Multiple System Atrophy"
         ],
         "relevant_doc_ids": [
           "alzheimers_overview"
+        ]
+      },
+      {
+        "question": "渐冻症（ALS）的典型症状有哪些？",
+        "ranked_doc_ids": [
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "Epilepsy",
+          "Amyotrophic Lateral Sclerosis",
+          "pd_vs_ad",
+          "lrrk2_pd",
+          "Huntington's disease",
+          "Parkinson's disease"
+        ],
+        "relevant_doc_ids": [
+          "Amyotrophic Lateral Sclerosis"
+        ]
+      },
+      {
+        "question": "亨廷顿舞蹈症的核心临床表现是什么？",
+        "ranked_doc_ids": [
+          "Huntington's disease",
+          "Epilepsy",
+          "Myasthenia Gravis",
+          "Multiple Sclerosis"
+        ],
+        "relevant_doc_ids": [
+          "Huntington's disease"
+        ]
+      },
+      {
+        "question": "路易体痴呆的核心症状和病理特征",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "Huntington's disease",
+          "Dementia with Lewy Bodies",
+          "Myasthenia Gravis",
+          "Epilepsy",
+          "Amyotrophic Lateral Sclerosis",
+          "Alzheimer's disease",
+          "alzheimers_overview"
+        ],
+        "relevant_doc_ids": [
+          "Dementia with Lewy Bodies"
+        ]
+      },
+      {
+        "question": "多系统萎缩有哪些临床类型和表现？",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "Amyotrophic Lateral Sclerosis",
+          "Myasthenia Gravis",
+          "Huntington's disease",
+          "Epilepsy",
+          "Multiple System Atrophy"
+        ],
+        "relevant_doc_ids": [
+          "Multiple System Atrophy"
+        ]
+      },
+      {
+        "question": "癫痫的主要发作类型有哪些？",
+        "ranked_doc_ids": [
+          "Epilepsy",
+          "Amyotrophic Lateral Sclerosis",
+          "Myasthenia Gravis",
+          "lrrk2_pd",
+          "alzheimers_overview",
+          "pd_vs_ad"
+        ],
+        "relevant_doc_ids": [
+          "Epilepsy"
+        ]
+      },
+      {
+        "question": "多发性硬化的典型症状有哪些？",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "Amyotrophic Lateral Sclerosis",
+          "Epilepsy",
+          "Huntington's disease",
+          "alzheimers_overview",
+          "Parkinson's disease",
+          "lrrk2_pd",
+          "parkinsons_overview"
+        ],
+        "relevant_doc_ids": [
+          "Multiple Sclerosis"
+        ]
+      },
+      {
+        "question": "重症肌无力的临床表现有什么特点？",
+        "ranked_doc_ids": [
+          "Epilepsy",
+          "Myasthenia Gravis",
+          "Huntington's disease",
+          "lrrk2_pd",
+          "Parkinson's disease",
+          "Amyotrophic Lateral Sclerosis"
+        ],
+        "relevant_doc_ids": [
+          "Myasthenia Gravis"
         ]
       }
     ],
@@ -120,12 +228,13 @@
           "parkinsons_overview",
           "pd_vs_ad",
           "lrrk2_pd",
-          "Parkinson's disease",
           "alzheimers_overview",
           "Amyotrophic Lateral Sclerosis",
-          "Multiple Sclerosis",
+          "Parkinson's disease",
           "Huntington's disease",
-          "levodopa_mechanism"
+          "levodopa_mechanism",
+          "Dementia with Lewy Bodies",
+          "Epilepsy"
         ],
         "relevant_doc_ids": [
           "parkinsons_overview",
@@ -140,7 +249,8 @@
           "Dementia with Lewy Bodies",
           "Myasthenia Gravis",
           "Epilepsy",
-          "pd_vs_ad"
+          "pd_vs_ad",
+          "Alzheimer's disease"
         ],
         "relevant_doc_ids": [
           "levodopa_mechanism",
@@ -154,7 +264,9 @@
           "Epilepsy",
           "Parkinson's disease",
           "Amyotrophic Lateral Sclerosis",
-          "Multiple Sclerosis"
+          "Alzheimer's disease",
+          "Huntington's disease",
+          "Myasthenia Gravis"
         ],
         "relevant_doc_ids": [
           "lrrk2_pd"
@@ -166,13 +278,13 @@
           "pd_vs_ad",
           "alzheimers_overview",
           "parkinsons_overview",
-          "Parkinson's disease",
           "lrrk2_pd",
           "Huntington's disease",
           "Dementia with Lewy Bodies",
           "Epilepsy",
           "Amyotrophic Lateral Sclerosis",
-          "Alzheimer's disease"
+          "Alzheimer's disease",
+          "Parkinson's disease"
         ],
         "relevant_doc_ids": [
           "pd_vs_ad",
@@ -186,15 +298,124 @@
           "pd_vs_ad",
           "alzheimers_overview",
           "Huntington's disease",
-          "Parkinson's disease",
           "Amyotrophic Lateral Sclerosis",
           "Alzheimer's disease",
           "Dementia with Lewy Bodies",
           "Epilepsy",
-          "Myasthenia Gravis"
+          "Myasthenia Gravis",
+          "Multiple System Atrophy"
         ],
         "relevant_doc_ids": [
           "alzheimers_overview"
+        ]
+      },
+      {
+        "question": "渐冻症（ALS）的典型症状有哪些？",
+        "ranked_doc_ids": [
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "Epilepsy",
+          "Amyotrophic Lateral Sclerosis",
+          "pd_vs_ad",
+          "lrrk2_pd",
+          "Huntington's disease",
+          "Parkinson's disease",
+          "Dementia with Lewy Bodies"
+        ],
+        "relevant_doc_ids": [
+          "Amyotrophic Lateral Sclerosis"
+        ]
+      },
+      {
+        "question": "亨廷顿舞蹈症的核心临床表现是什么？",
+        "ranked_doc_ids": [
+          "Huntington's disease",
+          "Epilepsy",
+          "Myasthenia Gravis",
+          "Multiple Sclerosis"
+        ],
+        "relevant_doc_ids": [
+          "Huntington's disease"
+        ]
+      },
+      {
+        "question": "路易体痴呆的核心症状和病理特征",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "Huntington's disease",
+          "Dementia with Lewy Bodies",
+          "Myasthenia Gravis",
+          "Epilepsy",
+          "Amyotrophic Lateral Sclerosis",
+          "Alzheimer's disease",
+          "alzheimers_overview"
+        ],
+        "relevant_doc_ids": [
+          "Dementia with Lewy Bodies"
+        ]
+      },
+      {
+        "question": "多系统萎缩有哪些临床类型和表现？",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "Amyotrophic Lateral Sclerosis",
+          "Myasthenia Gravis",
+          "Huntington's disease",
+          "Epilepsy",
+          "Multiple System Atrophy",
+          "Alzheimer's disease"
+        ],
+        "relevant_doc_ids": [
+          "Multiple System Atrophy"
+        ]
+      },
+      {
+        "question": "癫痫的主要发作类型有哪些？",
+        "ranked_doc_ids": [
+          "Epilepsy",
+          "Amyotrophic Lateral Sclerosis",
+          "Myasthenia Gravis",
+          "lrrk2_pd",
+          "alzheimers_overview",
+          "pd_vs_ad",
+          "Multiple Sclerosis"
+        ],
+        "relevant_doc_ids": [
+          "Epilepsy"
+        ]
+      },
+      {
+        "question": "多发性硬化的典型症状有哪些？",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "Amyotrophic Lateral Sclerosis",
+          "Epilepsy",
+          "Huntington's disease",
+          "alzheimers_overview",
+          "Parkinson's disease",
+          "lrrk2_pd",
+          "parkinsons_overview",
+          "Dementia with Lewy Bodies",
+          "Myasthenia Gravis"
+        ],
+        "relevant_doc_ids": [
+          "Multiple Sclerosis"
+        ]
+      },
+      {
+        "question": "重症肌无力的临床表现有什么特点？",
+        "ranked_doc_ids": [
+          "Epilepsy",
+          "Myasthenia Gravis",
+          "Huntington's disease",
+          "lrrk2_pd",
+          "Parkinson's disease",
+          "Amyotrophic Lateral Sclerosis"
+        ],
+        "relevant_doc_ids": [
+          "Myasthenia Gravis"
         ]
       }
     ],
@@ -205,12 +426,13 @@
           "parkinsons_overview",
           "pd_vs_ad",
           "lrrk2_pd",
-          "Parkinson's disease",
           "alzheimers_overview",
           "Amyotrophic Lateral Sclerosis",
-          "Multiple Sclerosis",
+          "Parkinson's disease",
           "Huntington's disease",
-          "levodopa_mechanism"
+          "levodopa_mechanism",
+          "Dementia with Lewy Bodies",
+          "Epilepsy"
         ],
         "relevant_doc_ids": [
           "parkinsons_overview",
@@ -226,7 +448,8 @@
           "Dementia with Lewy Bodies",
           "Myasthenia Gravis",
           "Epilepsy",
-          "pd_vs_ad"
+          "pd_vs_ad",
+          "Alzheimer's disease"
         ],
         "relevant_doc_ids": [
           "levodopa_mechanism",
@@ -241,7 +464,9 @@
           "Epilepsy",
           "Parkinson's disease",
           "Amyotrophic Lateral Sclerosis",
-          "Multiple Sclerosis"
+          "Alzheimer's disease",
+          "Huntington's disease",
+          "Myasthenia Gravis"
         ],
         "relevant_doc_ids": [
           "lrrk2_pd"
@@ -253,13 +478,13 @@
           "alzheimers_overview",
           "parkinsons_overview",
           "pd_vs_ad",
-          "Parkinson's disease",
           "lrrk2_pd",
           "Huntington's disease",
           "Dementia with Lewy Bodies",
           "Epilepsy",
           "Amyotrophic Lateral Sclerosis",
-          "Alzheimer's disease"
+          "Alzheimer's disease",
+          "Parkinson's disease"
         ],
         "relevant_doc_ids": [
           "pd_vs_ad",
@@ -273,15 +498,122 @@
           "alzheimers_overview",
           "pd_vs_ad",
           "Huntington's disease",
-          "Parkinson's disease",
           "Amyotrophic Lateral Sclerosis",
           "Alzheimer's disease",
           "Dementia with Lewy Bodies",
           "Epilepsy",
-          "Myasthenia Gravis"
+          "Myasthenia Gravis",
+          "Multiple System Atrophy"
         ],
         "relevant_doc_ids": [
           "alzheimers_overview"
+        ]
+      },
+      {
+        "question": "渐冻症（ALS）的典型症状有哪些？",
+        "ranked_doc_ids": [
+          "Amyotrophic Lateral Sclerosis",
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "Epilepsy",
+          "pd_vs_ad",
+          "lrrk2_pd",
+          "Huntington's disease",
+          "Parkinson's disease"
+        ],
+        "relevant_doc_ids": [
+          "Amyotrophic Lateral Sclerosis"
+        ]
+      },
+      {
+        "question": "亨廷顿舞蹈症的核心临床表现是什么？",
+        "ranked_doc_ids": [
+          "Huntington's disease",
+          "Epilepsy",
+          "Myasthenia Gravis",
+          "Multiple Sclerosis"
+        ],
+        "relevant_doc_ids": [
+          "Huntington's disease"
+        ]
+      },
+      {
+        "question": "路易体痴呆的核心症状和病理特征",
+        "ranked_doc_ids": [
+          "Dementia with Lewy Bodies",
+          "pd_vs_ad",
+          "Huntington's disease",
+          "Myasthenia Gravis",
+          "Epilepsy",
+          "Amyotrophic Lateral Sclerosis",
+          "Alzheimer's disease",
+          "alzheimers_overview"
+        ],
+        "relevant_doc_ids": [
+          "Dementia with Lewy Bodies"
+        ]
+      },
+      {
+        "question": "多系统萎缩有哪些临床类型和表现？",
+        "ranked_doc_ids": [
+          "Multiple System Atrophy",
+          "pd_vs_ad",
+          "alzheimers_overview",
+          "parkinsons_overview",
+          "Amyotrophic Lateral Sclerosis",
+          "Myasthenia Gravis",
+          "Huntington's disease",
+          "Epilepsy"
+        ],
+        "relevant_doc_ids": [
+          "Multiple System Atrophy"
+        ]
+      },
+      {
+        "question": "癫痫的主要发作类型有哪些？",
+        "ranked_doc_ids": [
+          "Epilepsy",
+          "Amyotrophic Lateral Sclerosis",
+          "Myasthenia Gravis",
+          "lrrk2_pd",
+          "alzheimers_overview",
+          "pd_vs_ad",
+          "Multiple Sclerosis"
+        ],
+        "relevant_doc_ids": [
+          "Epilepsy"
+        ]
+      },
+      {
+        "question": "多发性硬化的典型症状有哪些？",
+        "ranked_doc_ids": [
+          "pd_vs_ad",
+          "Amyotrophic Lateral Sclerosis",
+          "Epilepsy",
+          "Huntington's disease",
+          "alzheimers_overview",
+          "Parkinson's disease",
+          "lrrk2_pd",
+          "parkinsons_overview",
+          "Dementia with Lewy Bodies",
+          "Myasthenia Gravis"
+        ],
+        "relevant_doc_ids": [
+          "Multiple Sclerosis"
+        ]
+      },
+      {
+        "question": "重症肌无力的临床表现有什么特点？",
+        "ranked_doc_ids": [
+          "Epilepsy",
+          "Myasthenia Gravis",
+          "Huntington's disease",
+          "lrrk2_pd",
+          "Parkinson's disease",
+          "Amyotrophic Lateral Sclerosis"
+        ],
+        "relevant_doc_ids": [
+          "Myasthenia Gravis"
         ]
       }
     ]

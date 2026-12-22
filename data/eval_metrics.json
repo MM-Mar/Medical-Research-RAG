@@ -1,9 +1,9 @@
 {
   "summary": {
-    "hit@k": 1.0,
-    "recall@k": 1.0,
-    "mrr@k": 0.9,
-    "count": 5
+    "hit@k": 0.9167,
+    "recall@k": 0.875,
+    "mrr@k": 0.6528,
+    "count": 12
   },
   "samples": [
     {
@@ -12,8 +12,14 @@
         "parkinsons_overview",
         "pd_vs_ad",
         "lrrk2_pd",
+        "Parkinson's disease",
         "alzheimers_overview",
-        "levodopa_mechanism"
+        "Amyotrophic Lateral Sclerosis",
+        "Multiple Sclerosis",
+        "Huntington's disease",
+        "levodopa_mechanism",
+        "Dementia with Lewy Bodies",
+        "Multiple System Atrophy"
       ],
       "relevant_doc_ids": [
         "parkinsons_overview",
@@ -25,10 +31,11 @@
       "question": "左旋多巴治疗帕金森的作用机制",
       "ranked_doc_ids": [
         "levodopa_mechanism",
-        "pd_vs_ad",
-        "parkinsons_overview",
-        "alzheimers_overview",
-        "lrrk2_pd"
+        "Parkinson's disease",
+        "Dementia with Lewy Bodies",
+        "Myasthenia Gravis",
+        "Epilepsy",
+        "pd_vs_ad"
       ],
       "relevant_doc_ids": [
         "levodopa_mechanism",
@@ -40,10 +47,12 @@
       "question": "LRRK2 基因突变与帕金森的关系",
       "ranked_doc_ids": [
         "lrrk2_pd",
-        "parkinsons_overview",
-        "pd_vs_ad",
-        "alzheimers_overview",
-        "levodopa_mechanism"
+        "Epilepsy",
+        "Parkinson's disease",
+        "Amyotrophic Lateral Sclerosis",
+        "Multiple Sclerosis",
+        "Huntington's disease",
+        "Multiple System Atrophy"
       ],
       "relevant_doc_ids": [
         "lrrk2_pd"
@@ -56,8 +65,14 @@
         "pd_vs_ad",
         "alzheimers_overview",
         "parkinsons_overview",
+        "Parkinson's disease",
         "lrrk2_pd",
-        "levodopa_mechanism"
+        "Huntington's disease",
+        "Dementia with Lewy Bodies",
+        "Epilepsy",
+        "Amyotrophic Lateral Sclerosis",
+        "Alzheimer's disease",
+        "Multiple System Atrophy"
       ],
       "relevant_doc_ids": [
         "pd_vs_ad",
@@ -71,14 +86,150 @@
       "ranked_doc_ids": [
         "pd_vs_ad",
         "alzheimers_overview",
-        "parkinsons_overview",
-        "lrrk2_pd",
-        "levodopa_mechanism"
+        "Huntington's disease",
+        "Parkinson's disease",
+        "Amyotrophic Lateral Sclerosis",
+        "Alzheimer's disease",
+        "Dementia with Lewy Bodies",
+        "Epilepsy",
+        "Myasthenia Gravis",
+        "Multiple System Atrophy",
+        "Multiple Sclerosis"
       ],
       "relevant_doc_ids": [
         "alzheimers_overview"
       ],
       "ground_truth": "阿尔茨海默病以进行性认知障碍、记忆减退为主要特征。"
+    },
+    {
+      "question": "渐冻症（ALS）的典型症状有哪些？",
+      "ranked_doc_ids": [
+        "alzheimers_overview",
+        "parkinsons_overview",
+        "Epilepsy",
+        "Amyotrophic Lateral Sclerosis",
+        "pd_vs_ad",
+        "Multiple Sclerosis",
+        "lrrk2_pd",
+        "Parkinson's disease",
+        "Huntington's disease",
+        "Dementia with Lewy Bodies",
+        "Myasthenia Gravis",
+        "Multiple System Atrophy"
+      ],
+      "relevant_doc_ids": [
+        "Amyotrophic Lateral Sclerosis"
+      ],
+      "ground_truth": "ALS 以肌肉无力、肌肉萎缩、吞咽困难、言语不清、呼吸衰竭、肌束颤动为主要表现，是上下运动神经元同时受累的进行性神经退行性疾病。"
+    },
+    {
+      "question": "亨廷顿舞蹈症的核心临床表现是什么？",
+      "ranked_doc_ids": [
+        "Huntington's disease",
+        "Epilepsy",
+        "Multiple Sclerosis",
+        "Myasthenia Gravis",
+        "Dementia with Lewy Bodies"
+      ],
+      "relevant_doc_ids": [
+        "Huntington's disease"
+      ],
+      "ground_truth": "亨廷顿舞蹈症以舞蹈样动作、认知障碍和精神行为改变三联征为核心，由 HTT 基因 CAG 重复扩增导致。"
+    },
+    {
+      "question": "路易体痴呆的核心症状和病理特征",
+      "ranked_doc_ids": [
+        "pd_vs_ad",
+        "Huntington's disease",
+        "Dementia with Lewy Bodies",
+        "Myasthenia Gravis",
+        "Epilepsy",
+        "Parkinson's disease",
+        "Multiple Sclerosis",
+        "Amyotrophic Lateral Sclerosis",
+        "alzheimers_overview",
+        "Multiple System Atrophy"
+      ],
+      "relevant_doc_ids": [
+        "Dementia with Lewy Bodies"
+      ],
+      "ground_truth": "路易体痴呆以波动性认知障碍、视幻觉和帕金森综合征三联征为核心，病理为 α-突触核蛋白形成路易小体。"
+    },
+    {
+      "question": "多系统萎缩有哪些临床类型和表现？",
+      "ranked_doc_ids": [
+        "pd_vs_ad",
+        "alzheimers_overview",
+        "parkinsons_overview",
+        "Amyotrophic Lateral Sclerosis",
+        "Myasthenia Gravis",
+        "Huntington's disease",
+        "Epilepsy",
+        "Parkinson's disease",
+        "Multiple Sclerosis",
+        "Multiple System Atrophy",
+        "Alzheimer's disease",
+        "Dementia with Lewy Bodies"
+      ],
+      "relevant_doc_ids": [
+        "Multiple System Atrophy"
+      ],
+      "ground_truth": "多系统萎缩包括帕金森综合征（MSA-P）和小脑性共济失调（MSA-C）及自主神经功能衰竭，对左旋多巴反应差。"
+    },
+    {
+      "question": "癫痫的主要发作类型有哪些？",
+      "ranked_doc_ids": [
+        "Epilepsy",
+        "Multiple Sclerosis",
+        "Amyotrophic Lateral Sclerosis",
+        "Parkinson's disease",
+        "Myasthenia Gravis",
+        "lrrk2_pd",
+        "alzheimers_overview",
+        "Huntington's disease"
+      ],
+      "relevant_doc_ids": [
+        "Epilepsy"
+      ],
+      "ground_truth": "癫痫分为全面性发作（强直-阵挛、失神、肌阵挛等）和局灶性发作（单纯局灶、复杂局灶、局灶继发全面），以及癫痫持续状态。"
+    },
+    {
+      "question": "多发性硬化的典型症状有哪些？",
+      "ranked_doc_ids": [
+        "pd_vs_ad",
+        "Multiple Sclerosis",
+        "Amyotrophic Lateral Sclerosis",
+        "Epilepsy",
+        "Parkinson's disease",
+        "Huntington's disease",
+        "alzheimers_overview",
+        "lrrk2_pd",
+        "Dementia with Lewy Bodies",
+        "Myasthenia Gravis",
+        "Multiple System Atrophy"
+      ],
+      "relevant_doc_ids": [
+        "Multiple Sclerosis"
+      ],
+      "ground_truth": "多发性硬化以视力障碍（视神经炎）、肢体无力、共济失调、感觉异常、尿便障碍为常见症状，病理为中枢神经系统白质脱髓鞘。"
+    },
+    {
+      "question": "重症肌无力的临床表现有什么特点？",
+      "ranked_doc_ids": [
+        "Parkinson's disease",
+        "Epilepsy",
+        "Multiple Sclerosis",
+        "Myasthenia Gravis",
+        "Huntington's disease",
+        "lrrk2_pd",
+        "Amyotrophic Lateral Sclerosis",
+        "Multiple System Atrophy",
+        "Dementia with Lewy Bodies"
+      ],
+      "relevant_doc_ids": [
+        "Myasthenia Gravis"
+      ],
+      "ground_truth": "重症肌无力以骨骼肌波动性无力、易疲劳、晨轻暮重为特征，常见眼睑下垂、复视、肢体无力。"
     }
   ]
 }
