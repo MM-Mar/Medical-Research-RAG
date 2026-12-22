@@ -23,5 +23,40 @@
     "question": "阿尔茨海默病有哪些主要特征？",
     "relevant_doc_ids": ["alzheimers_overview"],
     "ground_truth": "阿尔茨海默病以进行性认知障碍、记忆减退为主要特征。"
+  },
+  {
+    "question": "渐冻症（ALS）的典型症状有哪些？",
+    "relevant_doc_ids": ["Amyotrophic Lateral Sclerosis"],
+    "ground_truth": "ALS 以肌肉无力、肌肉萎缩、吞咽困难、言语不清、呼吸衰竭、肌束颤动为主要表现，是上下运动神经元同时受累的进行性神经退行性疾病。"
+  },
+  {
+    "question": "亨廷顿舞蹈症的核心临床表现是什么？",
+    "relevant_doc_ids": ["Huntington's disease"],
+    "ground_truth": "亨廷顿舞蹈症以舞蹈样动作、认知障碍和精神行为改变三联征为核心，由 HTT 基因 CAG 重复扩增导致。"
+  },
+  {
+    "question": "路易体痴呆的核心症状和病理特征",
+    "relevant_doc_ids": ["Dementia with Lewy Bodies"],
+    "ground_truth": "路易体痴呆以波动性认知障碍、视幻觉和帕金森综合征三联征为核心，病理为 α-突触核蛋白形成路易小体。"
+  },
+  {
+    "question": "多系统萎缩有哪些临床类型和表现？",
+    "relevant_doc_ids": ["Multiple System Atrophy"],
+    "ground_truth": "多系统萎缩包括帕金森综合征（MSA-P）和小脑性共济失调（MSA-C）及自主神经功能衰竭，对左旋多巴反应差。"
+  },
+  {
+    "question": "癫痫的主要发作类型有哪些？",
+    "relevant_doc_ids": ["Epilepsy"],
+    "ground_truth": "癫痫分为全面性发作（强直-阵挛、失神、肌阵挛等）和局灶性发作（单纯局灶、复杂局灶、局灶继发全面），以及癫痫持续状态。"
+  },
+  {
+    "question": "多发性硬化的典型症状有哪些？",
+    "relevant_doc_ids": ["Multiple Sclerosis"],
+    "ground_truth": "多发性硬化以视力障碍（视神经炎）、肢体无力、共济失调、感觉异常、尿便障碍为常见症状，病理为中枢神经系统白质脱髓鞘。"
+  },
+  {
+    "question": "重症肌无力的临床表现有什么特点？",
+    "relevant_doc_ids": ["Myasthenia Gravis"],
+    "ground_truth": "重症肌无力以骨骼肌波动性无力、易疲劳、晨轻暮重为特征，常见眼睑下垂、复视、肢体无力。"
   }
 ]
