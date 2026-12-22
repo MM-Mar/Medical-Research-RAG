@@ -33,3 +33,5 @@
 | 16 | 上下文锚点无法注入引用编号 | `CitationContextEnricher` 正则不匹配带 `doc=` 属性的 `<content>` | 正则支持属性前后两段 |
 | 17 | RAGAS 始终使用本地近似实现 | ragas 0.4.3 依赖已移除的 `langchain_community.chat_models.vertexai`；且 collections 新指标不是 ragas `Metric` 子类，`evaluate()` 抛 TypeError 被静默吞掉 | 升级 ragas 0.4.4 + 统一使用旧式 Metric 指标 + 补回归测试断言官方路径被调用 |
 | 18 | RAGAS faithfulness 为 NaN | 指标内部 LLM 输出默认 `max_tokens` 过小，触发 `IncompleteOutputException` | `llm_factory` 显式传 `max_tokens=4096`；非数值指标用本地估计补齐 |
+| 19 | 关键词通道几乎无召回（5 条评测问题仅 1 条有结果） | `_extract_keywords` 用正则把整句中文当成单个 token（如"帕金森病的主要症状有哪些"），与文档几乎无法匹配 | 按停用词/标点切分中文片段 + 2-gram 兜底，英文保持整词；修复后 5/5 均有召回 |
+| 20 | 测试在 Redis 未启动时卡死（`AgentSkillRegistry.register` 等调用不返回） | `redis-py` 默认 `Retry` 退避重试 + 无连接超时，单次 `get`/`delete` 可阻塞 20s+ | 连接设置 `socket_connect_timeout=0.5s` / `socket_timeout=1s`，`Retry(NoBackoff(), 0)` 禁用重试，并缓存可用性结果短路后续调用 |
