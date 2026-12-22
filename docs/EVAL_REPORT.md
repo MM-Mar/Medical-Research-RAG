@@ -5,7 +5,7 @@
 ## 检索指标（Hit@5 / Recall@5 / MRR@5）
 
 评测集：`tests/eval/eval_dataset.json`（5 条神经退行性疾病问题）
-检索通道：向量（Chroma + HashingEmbeddings）+ 关键词通道
+检索通道：向量（Chroma + HashingEmbeddings）+ 关键词通道（+ 图谱通道，见对比实验）
 
 | 指标 | 数值 |
 |------|------|
@@ -57,7 +57,7 @@
 
 ## 测试覆盖率
 
-`python -m pytest tests -q --cov=app` → **283 个测试通过，整体覆盖率 89%**。
+`python -m pytest tests -q --cov=app` → **290 个测试通过，整体覆盖率 89%**。
 
 | 模块 | 覆盖率 |
 |------|--------|
@@ -69,8 +69,8 @@
 
 ## 说明
 
-- 当前文档库为 5 篇离线测试文献（帕金森概述、阿尔茨海默概述、左旋多巴机制、LRRK2、PD vs AD）。
+- 当前文档库为 14 篇文献：5 篇精简概述 + 9 篇从 yiliaoRAG 迁移的神经疾病知识库文档（33 chunks）。
 - Embedding 使用确定性 char n-gram 哈希向量（`EMBEDDING_PROVIDER=tfidf`），无需 GPU / 模型下载。
-- Neo4j 未启动时图谱通道自动跳过（降级为空结果），不影响向量 + 关键词通道。
+- Neo4j 未启动时图谱通道降级到本地图谱（`data/medical_graph.json`，62 节点 / 77 关系），不影响向量 + 关键词通道。
 - 生成指标（`SimpleEvaluator`：答案长度、证据存在性、Guard 状态、关键词覆盖率）在 `--run-generation` 下产出到 `data/eval_report.json`。
 - Bad Case 见 [BAD_CASES.md](BAD_CASES.md)。
