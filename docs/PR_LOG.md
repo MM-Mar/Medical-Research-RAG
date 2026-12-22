@@ -1,8 +1,13 @@
 # PR / Code Review 记录
 
 > 本项目采用 Git Flow（main / develop / feature / release），每个 feature 合并到 develop 前应经过 PR 评审。
-> 早期里程碑在本地以 `--no-ff` 合并，未在 GitHub 上建 PR。本节记录各里程碑的变更说明、验收点与评审清单，
-> 对应 GitHub 上的 PR 记录（见链接）。
+> PR 在 GitHub 上可查看：<https://github.com/MM-Mar/Medical-Research-RAG/pulls?q=is%3Apr>
+
+## 已建 PR
+
+| PR | 标题 | Base | 状态 | 合并时间 |
+|----|------|------|------|---------|
+| [#1](https://github.com/MM-Mar/Medical-Research-RAG/pull/1) | feat(p2): CI workflow + 本地执行 Trace + PR 记录 | develop | MERGED | 2026-12-22 |
 
 ## 里程碑一览
 
@@ -33,6 +38,6 @@
 - [ ] 提交信息符合 Conventional Commits
 - [ ] 无密钥/敏感数据进入版本库
 
-## GitHub PR
+## CI
 
-已建 PR 见仓库的 Pull requests 页面（`gh pr list --repo MM-Mar/Medical-Research-RAG`）。
+`.github/workflows/ci.yml`：push 到 main/develop 与所有 PR 都会运行测试、覆盖率与 Alembic 迁移验证。
