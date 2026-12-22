@@ -1,0 +1,40 @@
+{
+  "nodes": {
+    "diseases": ["帕金森", "阿尔茨海默", "渐冻症", "多系统萎缩", "路易体痴呆", "亨廷顿舞蹈症"],
+    "symptoms": ["静止性震颤", "运动迟缓", "肌强直", "姿势步态障碍", "面具脸", "记忆力下降", "认知障碍", "肌肉无力", "肌肉萎缩", "吞咽困难", "言语不清", "呼吸衰竭", "自主神经功能障碍", "小脑症状", "舞蹈样动作", "眼球运动障碍", "幻觉", "定向障碍"],
+    "genes": ["LRRK2", "PARK2", "PINK1", "DJ-1", "SNCA", "APOE", "APP", "PSEN1", "PSEN2", "SOD1", "TARDBP", "FUS", "C9orf72"],
+    "proteins": ["LRRK2", "Parkin", "PINK1", "α-synuclein", "APOE", "APP", "Presenilin-1", "Presenilin-2", "SOD1", "TDP-43", "FUS", "C9orf72", "Dopamine receptor D2", "Acetylcholinesterase", "NMDA receptor", "MAO-B", "COMT", "Na+/Ca2+ exchanger isoform 2"],
+    "drugs": ["Levodopa", "Carbidopa", "Selegiline", "Pramipexole", "Ropinirole", "Piribedil", "Amantadine", "Entacapone", "Donepezil", "Rivastigmine", "Galantamine", "Memantine", "Riluzole", "Edaravone"],
+    "literature": ["19393128", "23122918", "19430574", "30349878", "19379508", "15219267", "17055525", "15071773", "25980427", "12560601"]
+  },
+  "relations": [
+    ["帕金森", "CAUSES", "静止性震颤"], ["帕金森", "CAUSES", "运动迟缓"], ["帕金森", "CAUSES", "肌强直"], ["帕金森", "CAUSES", "姿势步态障碍"], ["帕金森", "CAUSES", "面具脸"],
+    ["阿尔茨海默", "CAUSES", "记忆力下降"], ["阿尔茨海默", "CAUSES", "认知障碍"], ["阿尔茨海默", "CAUSES", "定向障碍"], ["阿尔茨海默", "CAUSES", "幻觉"],
+    ["渐冻症", "CAUSES", "肌肉无力"], ["渐冻症", "CAUSES", "肌肉萎缩"], ["渐冻症", "CAUSES", "言语不清"], ["渐冻症", "CAUSES", "吞咽困难"], ["渐冻症", "CAUSES", "呼吸衰竭"],
+    ["多系统萎缩", "CAUSES", "自主神经功能障碍"], ["多系统萎缩", "CAUSES", "小脑症状"], ["多系统萎缩", "CAUSES", "运动迟缓"],
+    ["路易体痴呆", "CAUSES", "认知障碍"], ["路易体痴呆", "CAUSES", "幻觉"], ["路易体痴呆", "CAUSES", "肌强直"],
+    ["亨廷顿舞蹈症", "CAUSES", "舞蹈样动作"], ["亨廷顿舞蹈症", "CAUSES", "认知障碍"], ["亨廷顿舞蹈症", "CAUSES", "眼球运动障碍"],
+
+    ["帕金森", "ASSOCIATED_WITH", "LRRK2"], ["帕金森", "ASSOCIATED_WITH", "PARK2"], ["帕金森", "ASSOCIATED_WITH", "PINK1"], ["帕金森", "ASSOCIATED_WITH", "DJ-1"], ["帕金森", "ASSOCIATED_WITH", "SNCA"],
+    ["阿尔茨海默", "ASSOCIATED_WITH", "APOE"], ["阿尔茨海默", "ASSOCIATED_WITH", "APP"], ["阿尔茨海默", "ASSOCIATED_WITH", "PSEN1"], ["阿尔茨海默", "ASSOCIATED_WITH", "PSEN2"],
+    ["渐冻症", "ASSOCIATED_WITH", "SOD1"], ["渐冻症", "ASSOCIATED_WITH", "TARDBP"], ["渐冻症", "ASSOCIATED_WITH", "FUS"], ["渐冻症", "ASSOCIATED_WITH", "C9orf72"],
+    ["路易体痴呆", "ASSOCIATED_WITH", "SNCA"], ["路易体痴呆", "ASSOCIATED_WITH", "APOE"],
+
+    ["Levodopa", "TREATS", "帕金森"], ["Carbidopa", "TREATS", "帕金森"], ["Selegiline", "TREATS", "帕金森"], ["Pramipexole", "TREATS", "帕金森"], ["Ropinirole", "TREATS", "帕金森"], ["Piribedil", "TREATS", "帕金森"], ["Amantadine", "TREATS", "帕金森"], ["Entacapone", "TREATS", "帕金森"],
+    ["Donepezil", "TREATS", "阿尔茨海默"], ["Rivastigmine", "TREATS", "阿尔茨海默"], ["Galantamine", "TREATS", "阿尔茨海默"], ["Memantine", "TREATS", "阿尔茨海默"],
+    ["Riluzole", "TREATS", "渐冻症"], ["Edaravone", "TREATS", "渐冻症"],
+
+    ["Levodopa", "TARGETS", "Dopamine receptor D2"], ["Pramipexole", "TARGETS", "Dopamine receptor D2"], ["Ropinirole", "TARGETS", "Dopamine receptor D2"], ["Piribedil", "TARGETS", "Dopamine receptor D2"],
+    ["Selegiline", "TARGETS", "MAO-B"], ["Entacapone", "TARGETS", "COMT"],
+    ["Donepezil", "TARGETS", "Acetylcholinesterase"], ["Rivastigmine", "TARGETS", "Acetylcholinesterase"], ["Galantamine", "TARGETS", "Acetylcholinesterase"],
+    ["Memantine", "TARGETS", "NMDA receptor"], ["Amantadine", "TARGETS", "NMDA receptor"], ["Riluzole", "TARGETS", "Na+/Ca2+ exchanger isoform 2"],
+
+    ["LRRK2", "EXPRESSES", "LRRK2"], ["PARK2", "EXPRESSES", "Parkin"], ["PINK1", "EXPRESSES", "PINK1"], ["DJ-1", "EXPRESSES", "DJ-1"], ["SNCA", "EXPRESSES", "α-synuclein"],
+    ["APOE", "EXPRESSES", "APOE"], ["APP", "EXPRESSES", "APP"], ["PSEN1", "EXPRESSES", "Presenilin-1"], ["PSEN2", "EXPRESSES", "Presenilin-2"], ["SOD1", "EXPRESSES", "SOD1"],
+    ["TARDBP", "EXPRESSES", "TDP-43"], ["FUS", "EXPRESSES", "FUS"], ["C9orf72", "EXPRESSES", "C9orf72"]
+  ],
+  "citations": {
+    "帕金森": ["19393128"], "阿尔茨海默": ["23122918"], "渐冻症": ["19430574"], "多系统萎缩": ["30349878"], "路易体痴呆": ["19379508"], "亨廷顿舞蹈症": ["15219267"],
+    "LRRK2": ["17055525"], "Riluzole": ["15071773"], "Edaravone": ["25980427"], "Donepezil": ["12560601"]
+  }
+}

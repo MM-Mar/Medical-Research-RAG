@@ -58,8 +58,18 @@ class MedicalTermNormalizer:
             pattern = re.compile(re.escape(alias_lower), re.IGNORECASE)
             if pattern.search(result):
                 standard = entry['standard']
+                # 即使 alias 与 standard 相同（如 "帕金森"/"LRRK2" 本身），也要产出 ResolvedTerm，
+                # 否则这些实体不会被识别，图谱通道拿不到实体而空跑
                 if alias_lower != standard.lower():
                     result = pattern.sub(standard, result)
+                    resolved.append(ResolvedTerm(
+                        alias=alias_lower,
+                        standard=standard,
+                        entity_type=entry['entity_type'],
+                        source='dictionary',
+                        confidence=1.0,
+                    ))
+                elif standard not in {r.standard for r in resolved}:
                     resolved.append(ResolvedTerm(
                         alias=alias_lower,
                         standard=standard,
