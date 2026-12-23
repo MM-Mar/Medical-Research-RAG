@@ -75,7 +75,7 @@ class RagNodes:
 
     async def normalize_and_classify(self, state: RagState) -> RagState:
         question = state['question']
-        norm_text, resolved = self.normalizer.normalize(question)
+        norm_text, resolved = await self.normalizer.anormalize(question)
         logger.info(f'[node.normalize] {question} -> {norm_text}, terms={len(resolved)}')
         intent = await self.intent_cls.aclassify(norm_text)
         logger.info(f'[node.intent] kind={intent.kind.value}, conf={intent.confidence:.2f}, multi_hop={intent.needs_multi_hop}')
