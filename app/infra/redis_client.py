@@ -70,3 +70,32 @@ class RedisClient:
 @lru_cache(maxsize=1)
 def get_redis() -> RedisClient:
     return RedisClient()
+
+
+_async_redis = None
+
+
+async def get_async_redis():
+    """获取 redis.asyncio 客户端（供分布式排队限流 Lua / Pub/Sub 使用）。
+
+    Redis 不可用或初始化失败返回 None，调用方负责降级（本地信号量 / 令牌桶）。
+    """
+    global _async_redis
+    if _async_redis is not None:
+        return _async_redis
+    try:
+        client = aioredis.Redis(
+            host=settings.redis.redis_host,
+            port=settings.redis.redis_port,
+            password=settings.redis.redis_password or None,
+            db=settings.redis.redis_db,
+            decode_responses=True,
+            socket_connect_timeout=RedisClient.CONNECT_TIMEOUT,
+            socket_timeout=RedisClient.SOCKET_TIMEOUT,
+        )
+        await client.ping()
+        _async_redis = client
+        return client
+    except Exception as e:
+        logger.debug(f"async redis not available: {e}")
+        return None

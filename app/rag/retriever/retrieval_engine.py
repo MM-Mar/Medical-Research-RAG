@@ -3,45 +3,12 @@ from typing import Any
 
 from app.infra.logger import logger
 
-
-class RetrievalBudget:
-    """检索预算 —— 对标 Java RetrievalBudget。
-
-    统一约束各通道召回数、融合数与最终进 LLM 的上下文条数。
-    """
-
-    def __init__(
-        self,
-        vector_top_k: int = 10,
-        keyword_top_k: int = 8,
-        graph_top_k: int = 5,
-        fusion_top_k: int = 15,
-        rerank_top_n: int = 10,
-        context_top_k: int = 10,
-    ) -> None:
-        self.vector_top_k = vector_top_k
-        self.keyword_top_k = keyword_top_k
-        self.graph_top_k = graph_top_k
-        self.fusion_top_k = fusion_top_k
-        self.rerank_top_n = rerank_top_n
-        self.context_top_k = context_top_k
-
-    def to_dict(self) -> dict[str, int]:
-        return {
-            "vector_top_k": self.vector_top_k,
-            "keyword_top_k": self.keyword_top_k,
-            "graph_top_k": self.graph_top_k,
-            "fusion_top_k": self.fusion_top_k,
-            "rerank_top_n": self.rerank_top_n,
-            "context_top_k": self.context_top_k,
-        }
-
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "RetrievalBudget":
-        return cls(**{k: v for k, v in data.items() if k in cls.__init__.__code__.co_varnames})
-
-
-DEFAULT_BUDGET = RetrievalBudget()
+# 三段检索预算的唯一权威定义在 budget.py；这里再导出一次保持向后兼容
+from app.rag.retriever.budget import (  # noqa: F401
+    DEFAULT_BUDGET,
+    DEFAULT_RETRIEVAL_BUDGET,
+    RetrievalBudget,
+)
 
 
 class MultiChannelRetrievalEngine:
@@ -71,13 +38,13 @@ class MultiChannelRetrievalEngine:
         async def _vector() -> None:
             if "vector" in wanted:
                 channel_results["vector"] = await asyncio.to_thread(
-                    VectorRetriever(top_k=self.budget.vector_top_k).retrieve, query
+                    VectorRetriever(top_k=self.budget.recall_budget).retrieve, query
                 )
 
         async def _keyword() -> None:
             if "keyword" in wanted:
                 channel_results["keyword"] = await asyncio.to_thread(
-                    KeywordRetriever(top_k=self.budget.keyword_top_k).retrieve, query
+                    KeywordRetriever(top_k=self.budget.recall_budget).retrieve, query
                 )
 
         async def _graph() -> None:
@@ -90,11 +57,11 @@ class MultiChannelRetrievalEngine:
             for term in resolved_terms:
                 if getattr(term, "entity_type", None) in ("disease", "drug", "gene"):
                     chunks.extend(await asyncio.to_thread(search.dispatch_by_entity, term))
-            channel_results["medical-graph"] = chunks[: self.budget.graph_top_k]
+            channel_results["medical-graph"] = chunks[: self.budget.recall_budget]
 
         await asyncio.gather(_vector(), _keyword(), _graph(), return_exceptions=True)
         merged_chunks = sum(len(v) for v in channel_results.values())
-        fused = RRFusion().fuse(channel_results, top_k=self.budget.fusion_top_k)
+        fused = RRFusion().fuse(channel_results, top_k=self.budget.candidate_limit)
         logger.info(
             f"MultiChannelRetrievalEngine: channels={list(channel_results)} raw={merged_chunks} fused={len(fused)}"
         )

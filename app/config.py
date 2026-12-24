@@ -120,11 +120,48 @@ class LangSmithSettings(BaseSettings):
     langchain_project: str = "medical-research-rag"
 
 
+class RetrievalSettings(BaseSettings):
+    """检索漏斗三段预算 + 检索作用域（对齐 Java rag.search.*）。"""
+
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="RETRIEVAL_", extra="ignore")
+
+    # ① 每通道召回扇出（想大、保召回）
+    recall_budget: int = 20
+    # ② 融合后送 Rerank 的候选池上限（Rerank 成本天花板），<=0 不截断
+    candidate_limit: int = 40
+    # ③ 最终进 LLM 的条数（产品语义的 topK）
+    context_top_k: int = 10
+
+    # 检索作用域：KB 意图最高分达到阈值才收窄到命中库
+    scope_confidence_threshold: float = 0.6
+    scope_min_intent_score: float = 0.4
+    # 补充路名额比例（未命中库按此比例分配）
+    scope_supplement_ratio: float = 0.25
+
+    # 意图树开关：关闭时退回旧的 8 类扁平分类器
+    intent_tree_enabled: bool = True
+    # 单子问题最多保留意图数（对齐 Java MAX_INTENT_COUNT）
+    intent_max_count: int = 3
+    # 意图最低分（对齐 Java INTENT_MIN_SCORE）
+    intent_min_score: float = 0.35
+    # 澄清候选上限（对齐 Java GuidanceProperties.maxOptions）
+    guidance_max_options: int = 6
+
+
 class RateLimitSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     rate_limit_capacity: int = 100
     rate_limit_refill_rate: float = 10.0
+
+    # ---- 分布式排队限流（对齐 Java RAGRateLimitProperties）----
+    # 排队限流总开关；Redis 不可用时自动降级为令牌桶
+    queue_enabled: bool = True
+    queue_max_concurrent: int = 50
+    queue_max_wait_seconds: int = 20
+    # 许可租约（秒）：持有者崩溃后许可自动回收
+    queue_lease_seconds: int = 600
+    queue_poll_interval_ms: int = 200
 
 
 class LogSettings(BaseSettings):
@@ -148,6 +185,7 @@ class Settings:
         self.mineru = MinerUSettings()
         self.langsmith = LangSmithSettings()
         self.rate_limit = RateLimitSettings()
+        self.retrieval = RetrievalSettings()
         self.log = LogSettings()
 
 

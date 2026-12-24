@@ -12,6 +12,12 @@ class RagState(TypedDict, total=False):
     normalized_question: str
     resolved_terms: list[ResolvedTerm]
     intent: IntentResult
+    # 树形意图分类结果（IntentScore 列表），空/降级时由旧 intent 字段兜底
+    intents: list[Any]
+    # 检索作用域快照（dict）：directed / top_score / target_docs / supplement_docs
+    retrieval_scope: dict[str, Any]
+    # 澄清引导话术：非空表示命中歧义，直接短路返回
+    guidance_prompt: str | None
     sub_queries: list[str]
     guard_result: GuardResult
     vector_chunks: list[RetrievedChunk]
