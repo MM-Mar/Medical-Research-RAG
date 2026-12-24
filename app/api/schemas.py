@@ -117,4 +117,8 @@ class IngestionTaskRequest(BaseModel):
 class IngestionTaskOut(BaseModel):
     task_id: str
     status: str
-    result: dict[str, Any] | None = None
+    result: dict[str, Any] | list[Any] | None = None
+    total: int | None = None
+    completed: int | None = None
+    created_at: float | None = None
+    finished_at: float | None = None

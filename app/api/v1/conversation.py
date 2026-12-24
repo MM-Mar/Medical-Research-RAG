@@ -66,6 +66,19 @@ def list_messages(session_id: str, db: Session = Depends(get_db_session)) -> lis
     ]
 
 
+@router.patch("/{session_id}")
+def rename_conversation(session_id: str, req: dict, db: Session = Depends(get_db_session)) -> dict:
+    conv = ConversationDAO(db).get_by_session_id(session_id)
+    if conv is None:
+        raise HTTPException(status_code=404, detail="conversation not found")
+    title = str(req.get("title") or "").strip()
+    if not title:
+        raise HTTPException(status_code=400, detail="title required")
+    conv.title = title[:256]
+    db.commit()
+    return {"session_id": session_id, "title": conv.title}
+
+
 @router.delete("/{session_id}")
 def delete_conversation(session_id: str, db: Session = Depends(get_db_session)) -> dict:
     conv = ConversationDAO(db).get_by_session_id(session_id)

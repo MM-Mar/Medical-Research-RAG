@@ -85,3 +85,5 @@ site/
 
 # ===== 迁移 =====
 alembic/versions/*.pyc
+# ===== 前端 =====
+frontend/node_modules/

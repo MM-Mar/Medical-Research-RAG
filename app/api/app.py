@@ -88,7 +88,32 @@ def create_app(mount_mcp: bool = True) -> FastAPI:
             "health": "/api/v1/health",
         }
 
+    # 若前端已构建（frontend/dist），挂载为静态资源并提供 SPA 回退
+    _mount_frontend(app)
+
     return app
+
+
+def _mount_frontend(app: FastAPI) -> None:
+    """托管 frontend/dist 构建产物；未构建时跳过（不影响 API 使用）。"""
+    from pathlib import Path
+
+    from fastapi.responses import FileResponse
+    from fastapi.staticfiles import StaticFiles
+
+    dist = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
+    if not (dist / "index.html").exists():
+        return
+    assets = dist / "assets"
+    if assets.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets)), name="frontend-assets")
+
+    @app.get("/{full_path:path}")
+    async def spa_fallback(full_path: str):
+        candidate = dist / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(str(candidate))
+        return FileResponse(str(dist / "index.html"))
 
 
 app = create_app()

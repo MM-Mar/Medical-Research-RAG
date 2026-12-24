@@ -1,4 +1,5 @@
 from __future__ import annotations
+import time
 from typing import Any
 
 from app.rag.ingestion.pipeline import IngestionEngine
@@ -59,6 +60,11 @@ class IngestionPipelineService:
         self._pipelines[pid] = pipeline
         return pipeline
 
+    def delete_pipeline(self, pipeline_id: str) -> bool:
+        if pipeline_id == "default":
+            return False
+        return self._pipelines.pop(pipeline_id, None) is not None
+
     async def run(self, sources: list[DocumentSource]) -> list[Any]:
         engine = build_default_engine()
         return await engine.run(sources)
@@ -69,7 +75,14 @@ class IngestionPipelineService:
         import uuid
 
         task_id = uuid.uuid4().hex
-        task: dict[str, Any] = {"task_id": task_id, "status": "running", "result": None}
+        task: dict[str, Any] = {
+            "task_id": task_id,
+            "status": "running",
+            "result": None,
+            "created_at": time.time(),
+            "total": len(sources),
+            "completed": 0,
+        }
         self._tasks[task_id] = task
 
         def _runner() -> None:
@@ -80,12 +93,20 @@ class IngestionPipelineService:
             except Exception as e:
                 task["result"] = {"error": str(e)}
                 task["status"] = "failed"
+            finally:
+                task["completed"] = task.get("total", 0)
+                task["finished_at"] = time.time()
 
         threading.Thread(target=_runner, daemon=True).start()
         return task
 
     def get_task(self, task_id: str) -> dict[str, Any] | None:
         return self._tasks.get(task_id)
+
+    def list_tasks(self, limit: int = 50) -> list[dict[str, Any]]:
+        tasks = list(self._tasks.values())
+        tasks.sort(key=lambda t: t.get("created_at", 0), reverse=True)
+        return tasks[:limit]
 
 
 _service: IngestionPipelineService | None = None
