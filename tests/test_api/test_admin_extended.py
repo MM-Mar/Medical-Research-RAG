@@ -133,19 +133,23 @@ def test_admin_knowledge_documents_list_and_delete(client, admin_headers, tmp_pa
     class _Coll:
         def __init__(self):
             self.deleted = None
+            self._rows = [
+                ("pd_note_0", {"doc_name": "pd_note"}),
+                ("pd_note_1", {"doc_name": "pd_note"}),
+                ("other_0", {"doc_name": "other"}),
+            ]
 
         def get(self, include=None):
+            # 模拟真实 Chroma：delete 后 get 不再返回已删条目
             return {
-                "ids": ["pd_note_0", "pd_note_1", "other_0"],
-                "metadatas": [
-                    {"doc_name": "pd_note"},
-                    {"doc_name": "pd_note"},
-                    {"doc_name": "other"},
-                ],
+                "ids": [cid for cid, _ in self._rows],
+                "metadatas": [meta for _, meta in self._rows],
             }
 
         def delete(self, ids):
             self.deleted = ids
+            deleted = set(ids or [])
+            self._rows = [(cid, meta) for cid, meta in self._rows if cid not in deleted]
 
     class _VS:
         def __init__(self):
