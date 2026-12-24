@@ -37,13 +37,15 @@ def run_chat(query: str, thread_id: str | None, user_id: str | None, use_agent: 
     """统一非流式对话入口，返回 {answer, guard_decision, guard_message, citations, thread_id}。"""
     if use_agent:
         result = get_agent_service().query(query, thread_id=thread_id)
-        return {
+        payload = {
             "answer": result.get("final_answer", "") or "",
             "guard_decision": result.get("guard_decision", "pass"),
             "guard_message": result.get("guard_message"),
             "citations": result.get("researcher_citations", []) or [],
             "thread_id": thread_id,
         }
+        _remember_turn(thread_id, user_id, query, payload)
+        return payload
     result = get_rag_service().query(query, thread_id=thread_id, user_id=user_id)
     guard = result.get("guard_result")
     payload = {
@@ -77,12 +79,59 @@ async def arun_chat(query: str, thread_id: str | None, user_id: str | None, use_
 def _remember_turn(
     thread_id: str | None, user_id: str | None, query: str, payload: dict[str, Any]
 ) -> None:
-    """把本轮问答写入会话记忆（Guard 拦截的拒答也记录，但由记忆层决定是否参与摘要）。"""
+    """把本轮问答写入会话记忆 + 数据库（Guard 拦截的拒答也记录）。"""
     if not thread_id:
         return
     try:
         from app.rag.memory import get_memory_service
 
         get_memory_service().append_turn(thread_id, user_id, query, payload.get("answer", ""))
+    except Exception:
+        pass
+    persist_turn(
+        thread_id,
+        user_id,
+        query,
+        payload.get("answer", ""),
+        guard_decision=payload.get("guard_decision"),
+        citations=payload.get("citations"),
+    )
+
+
+def persist_turn(
+    thread_id: str | None,
+    user_id: str | None,
+    query: str,
+    answer: str,
+    guard_decision: str | None = None,
+    citations: list | None = None,
+) -> None:
+    """持久化一轮问答到 chat_session / chat_message 表（供前端会话列表与历史消息使用）。"""
+    if not thread_id:
+        return
+    try:
+        from app.infra.db import ensure_tables, get_session_factory
+        from app.system.dao import ConversationDAO, MessageDAO
+
+        ensure_tables()
+        db = get_session_factory()()
+        try:
+            conv_dao = ConversationDAO(db)
+            msg_dao = MessageDAO(db)
+            conv = conv_dao.get_by_session_id(thread_id)
+            if conv is None:
+                title = (query or "新会话").strip()[:40] or "新会话"
+                conv = conv_dao.create_session(session_id=thread_id, title=title, user_id=user_id)
+            msg_dao.add_message(thread_id, "user", query)
+            msg_dao.add_message(
+                thread_id,
+                "assistant",
+                answer or "",
+                guard_decision=guard_decision,
+                citations=citations,
+            )
+            conv_dao.touch(conv)
+        finally:
+            db.close()
     except Exception:
         pass

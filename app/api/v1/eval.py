@@ -51,3 +51,28 @@ def latest_results() -> dict:
     if not path.exists():
         raise HTTPException(status_code=404, detail="no eval results yet")
     return {"results": json.loads(path.read_text(encoding="utf-8"))}
+
+
+@router.get("/reports")
+def eval_reports() -> dict:
+    """汇总 data/ 下的评测产物（检索指标 / RAGAS / 消融 / TTFT），供管理后台展示。"""
+    import json
+    from pathlib import Path
+
+    out: dict[str, Any] = {}
+    for key, filename in (
+        ("report", "data/eval_report.json"),
+        ("ragas", "data/eval_report_ragas.json"),
+        ("ablation", "data/eval_ablation.json"),
+        ("ttft", "data/eval_ttft.json"),
+        ("metrics", "data/eval_metrics.json"),
+    ):
+        p = Path(filename)
+        if p.exists():
+            try:
+                out[key] = json.loads(p.read_text(encoding="utf-8"))
+            except Exception as e:
+                out[key] = {"error": str(e)}
+    if not out:
+        raise HTTPException(status_code=404, detail="no eval reports yet")
+    return out

@@ -17,10 +17,10 @@ class KeywordRetriever:
         self.top_k = top_k
         self.vs = get_vectorstore()
 
-    def retrieve(self, query: str, top_k: int | None = None) -> list[RetrievedChunk]:
+    def retrieve(self, query: str, top_k: int | None = None, where: dict | None = None) -> list[RetrievedChunk]:
         n = (top_k or self.top_k) * 3
         try:
-            result = self.vs.query(query_text=query, n_results=n)
+            result = self.vs.query(query_text=query, n_results=n, where=where)
         except Exception as e:
             logger.warning(f'Keyword retrieve fallback failed: {e}')
             return []

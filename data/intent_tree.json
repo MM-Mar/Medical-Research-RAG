@@ -1,0 +1,719 @@
+[
+  {
+    "id": "neuro",
+    "name": "神经退行性疾病",
+    "description": "神经退行性疾病领域知识问答",
+    "examples": [],
+    "level": "DOMAIN",
+    "parent_id": null,
+    "children": [
+      {
+        "id": "parkinson",
+        "name": "帕金森",
+        "description": "帕金森病（PD）相关",
+        "examples": [],
+        "level": "CATEGORY",
+        "parent_id": "neuro",
+        "children": [
+          {
+            "id": "parkinson-etiology",
+            "name": "帕金森病因机制",
+            "description": "帕金森病（PD）相关的病因、病理机制",
+            "examples": [
+              "帕金森的病因、病理机制有哪些",
+              "帕金森病因机制"
+            ],
+            "level": "TOPIC",
+            "parent_id": "parkinson",
+            "children": [],
+            "full_path": "神经退行性疾病 > 帕金森 > 帕金森病因机制",
+            "kind": "KB",
+            "doc_ids": [
+              "parkinsons_overview",
+              "Parkinson's disease",
+              "pd_vs_ad",
+              "levodopa_mechanism",
+              "lrrk2_pd"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "parkinson-symptoms",
+            "name": "帕金森临床表现",
+            "description": "帕金森病（PD）相关的症状、临床表现",
+            "examples": [
+              "帕金森的症状、临床表现有哪些",
+              "帕金森临床表现"
+            ],
+            "level": "TOPIC",
+            "parent_id": "parkinson",
+            "children": [],
+            "full_path": "神经退行性疾病 > 帕金森 > 帕金森临床表现",
+            "kind": "KB",
+            "doc_ids": [
+              "parkinsons_overview",
+              "Parkinson's disease",
+              "pd_vs_ad",
+              "levodopa_mechanism",
+              "lrrk2_pd"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "parkinson-treatment",
+            "name": "帕金森治疗药物",
+            "description": "帕金森病（PD）相关的治疗方案、药物",
+            "examples": [
+              "帕金森的治疗方案、药物有哪些",
+              "帕金森治疗药物"
+            ],
+            "level": "TOPIC",
+            "parent_id": "parkinson",
+            "children": [],
+            "full_path": "神经退行性疾病 > 帕金森 > 帕金森治疗药物",
+            "kind": "KB",
+            "doc_ids": [
+              "parkinsons_overview",
+              "Parkinson's disease",
+              "pd_vs_ad",
+              "levodopa_mechanism",
+              "lrrk2_pd"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "parkinson-gene",
+            "name": "帕金森基因靶点",
+            "description": "帕金森病（PD）相关的基因、蛋白、靶点",
+            "examples": [
+              "帕金森的基因、蛋白、靶点有哪些",
+              "帕金森基因靶点"
+            ],
+            "level": "TOPIC",
+            "parent_id": "parkinson",
+            "children": [],
+            "full_path": "神经退行性疾病 > 帕金森 > 帕金森基因靶点",
+            "kind": "KB",
+            "doc_ids": [
+              "parkinsons_overview",
+              "Parkinson's disease",
+              "pd_vs_ad",
+              "levodopa_mechanism",
+              "lrrk2_pd"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          }
+        ],
+        "full_path": "神经退行性疾病 > 帕金森",
+        "kind": "KB",
+        "doc_ids": [],
+        "mcp_tool_id": null,
+        "require_confirm": false,
+        "top_k": null,
+        "prompt_template": null,
+        "prompt_snippet": null
+      },
+      {
+        "id": "alzheimer",
+        "name": "阿尔茨海默",
+        "description": "阿尔茨海默病（AD）相关",
+        "examples": [],
+        "level": "CATEGORY",
+        "parent_id": "neuro",
+        "children": [
+          {
+            "id": "alzheimer-etiology",
+            "name": "阿尔茨海默病因机制",
+            "description": "阿尔茨海默病（AD）相关的病因、病理机制",
+            "examples": [
+              "阿尔茨海默的病因、病理机制有哪些",
+              "阿尔茨海默病因机制"
+            ],
+            "level": "TOPIC",
+            "parent_id": "alzheimer",
+            "children": [],
+            "full_path": "神经退行性疾病 > 阿尔茨海默 > 阿尔茨海默病因机制",
+            "kind": "KB",
+            "doc_ids": [
+              "alzheimers_overview",
+              "Alzheimer's disease",
+              "pd_vs_ad"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "alzheimer-symptoms",
+            "name": "阿尔茨海默临床表现",
+            "description": "阿尔茨海默病（AD）相关的症状、临床表现",
+            "examples": [
+              "阿尔茨海默的症状、临床表现有哪些",
+              "阿尔茨海默临床表现"
+            ],
+            "level": "TOPIC",
+            "parent_id": "alzheimer",
+            "children": [],
+            "full_path": "神经退行性疾病 > 阿尔茨海默 > 阿尔茨海默临床表现",
+            "kind": "KB",
+            "doc_ids": [
+              "alzheimers_overview",
+              "Alzheimer's disease",
+              "pd_vs_ad"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "alzheimer-treatment",
+            "name": "阿尔茨海默治疗药物",
+            "description": "阿尔茨海默病（AD）相关的治疗方案、药物",
+            "examples": [
+              "阿尔茨海默的治疗方案、药物有哪些",
+              "阿尔茨海默治疗药物"
+            ],
+            "level": "TOPIC",
+            "parent_id": "alzheimer",
+            "children": [],
+            "full_path": "神经退行性疾病 > 阿尔茨海默 > 阿尔茨海默治疗药物",
+            "kind": "KB",
+            "doc_ids": [
+              "alzheimers_overview",
+              "Alzheimer's disease",
+              "pd_vs_ad"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "alzheimer-gene",
+            "name": "阿尔茨海默基因靶点",
+            "description": "阿尔茨海默病（AD）相关的基因、蛋白、靶点",
+            "examples": [
+              "阿尔茨海默的基因、蛋白、靶点有哪些",
+              "阿尔茨海默基因靶点"
+            ],
+            "level": "TOPIC",
+            "parent_id": "alzheimer",
+            "children": [],
+            "full_path": "神经退行性疾病 > 阿尔茨海默 > 阿尔茨海默基因靶点",
+            "kind": "KB",
+            "doc_ids": [
+              "alzheimers_overview",
+              "Alzheimer's disease",
+              "pd_vs_ad"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          }
+        ],
+        "full_path": "神经退行性疾病 > 阿尔茨海默",
+        "kind": "KB",
+        "doc_ids": [],
+        "mcp_tool_id": null,
+        "require_confirm": false,
+        "top_k": null,
+        "prompt_template": null,
+        "prompt_snippet": null
+      },
+      {
+        "id": "als",
+        "name": "渐冻症",
+        "description": "肌萎缩侧索硬化（ALS）相关",
+        "examples": [],
+        "level": "CATEGORY",
+        "parent_id": "neuro",
+        "children": [
+          {
+            "id": "als-etiology",
+            "name": "渐冻症病因机制",
+            "description": "肌萎缩侧索硬化（ALS）相关的病因、病理机制",
+            "examples": [
+              "渐冻症的病因、病理机制有哪些",
+              "渐冻症病因机制"
+            ],
+            "level": "TOPIC",
+            "parent_id": "als",
+            "children": [],
+            "full_path": "神经退行性疾病 > 渐冻症 > 渐冻症病因机制",
+            "kind": "KB",
+            "doc_ids": [
+              "Amyotrophic Lateral Sclerosis"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "als-symptoms",
+            "name": "渐冻症临床表现",
+            "description": "肌萎缩侧索硬化（ALS）相关的症状、临床表现",
+            "examples": [
+              "渐冻症的症状、临床表现有哪些",
+              "渐冻症临床表现"
+            ],
+            "level": "TOPIC",
+            "parent_id": "als",
+            "children": [],
+            "full_path": "神经退行性疾病 > 渐冻症 > 渐冻症临床表现",
+            "kind": "KB",
+            "doc_ids": [
+              "Amyotrophic Lateral Sclerosis"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "als-treatment",
+            "name": "渐冻症治疗药物",
+            "description": "肌萎缩侧索硬化（ALS）相关的治疗方案、药物",
+            "examples": [
+              "渐冻症的治疗方案、药物有哪些",
+              "渐冻症治疗药物"
+            ],
+            "level": "TOPIC",
+            "parent_id": "als",
+            "children": [],
+            "full_path": "神经退行性疾病 > 渐冻症 > 渐冻症治疗药物",
+            "kind": "KB",
+            "doc_ids": [
+              "Amyotrophic Lateral Sclerosis"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "als-gene",
+            "name": "渐冻症基因靶点",
+            "description": "肌萎缩侧索硬化（ALS）相关的基因、蛋白、靶点",
+            "examples": [
+              "渐冻症的基因、蛋白、靶点有哪些",
+              "渐冻症基因靶点"
+            ],
+            "level": "TOPIC",
+            "parent_id": "als",
+            "children": [],
+            "full_path": "神经退行性疾病 > 渐冻症 > 渐冻症基因靶点",
+            "kind": "KB",
+            "doc_ids": [
+              "Amyotrophic Lateral Sclerosis"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          }
+        ],
+        "full_path": "神经退行性疾病 > 渐冻症",
+        "kind": "KB",
+        "doc_ids": [],
+        "mcp_tool_id": null,
+        "require_confirm": false,
+        "top_k": null,
+        "prompt_template": null,
+        "prompt_snippet": null
+      },
+      {
+        "id": "msa",
+        "name": "多系统萎缩",
+        "description": "多系统萎缩（MSA）相关",
+        "examples": [],
+        "level": "CATEGORY",
+        "parent_id": "neuro",
+        "children": [
+          {
+            "id": "msa-etiology",
+            "name": "多系统萎缩病因机制",
+            "description": "多系统萎缩（MSA）相关的病因、病理机制",
+            "examples": [
+              "多系统萎缩的病因、病理机制有哪些",
+              "多系统萎缩病因机制"
+            ],
+            "level": "TOPIC",
+            "parent_id": "msa",
+            "children": [],
+            "full_path": "神经退行性疾病 > 多系统萎缩 > 多系统萎缩病因机制",
+            "kind": "KB",
+            "doc_ids": [
+              "Multiple System Atrophy"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "msa-symptoms",
+            "name": "多系统萎缩临床表现",
+            "description": "多系统萎缩（MSA）相关的症状、临床表现",
+            "examples": [
+              "多系统萎缩的症状、临床表现有哪些",
+              "多系统萎缩临床表现"
+            ],
+            "level": "TOPIC",
+            "parent_id": "msa",
+            "children": [],
+            "full_path": "神经退行性疾病 > 多系统萎缩 > 多系统萎缩临床表现",
+            "kind": "KB",
+            "doc_ids": [
+              "Multiple System Atrophy"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "msa-treatment",
+            "name": "多系统萎缩治疗药物",
+            "description": "多系统萎缩（MSA）相关的治疗方案、药物",
+            "examples": [
+              "多系统萎缩的治疗方案、药物有哪些",
+              "多系统萎缩治疗药物"
+            ],
+            "level": "TOPIC",
+            "parent_id": "msa",
+            "children": [],
+            "full_path": "神经退行性疾病 > 多系统萎缩 > 多系统萎缩治疗药物",
+            "kind": "KB",
+            "doc_ids": [
+              "Multiple System Atrophy"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "msa-gene",
+            "name": "多系统萎缩基因靶点",
+            "description": "多系统萎缩（MSA）相关的基因、蛋白、靶点",
+            "examples": [
+              "多系统萎缩的基因、蛋白、靶点有哪些",
+              "多系统萎缩基因靶点"
+            ],
+            "level": "TOPIC",
+            "parent_id": "msa",
+            "children": [],
+            "full_path": "神经退行性疾病 > 多系统萎缩 > 多系统萎缩基因靶点",
+            "kind": "KB",
+            "doc_ids": [
+              "Multiple System Atrophy"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          }
+        ],
+        "full_path": "神经退行性疾病 > 多系统萎缩",
+        "kind": "KB",
+        "doc_ids": [],
+        "mcp_tool_id": null,
+        "require_confirm": false,
+        "top_k": null,
+        "prompt_template": null,
+        "prompt_snippet": null
+      },
+      {
+        "id": "huntington",
+        "name": "亨廷顿舞蹈症",
+        "description": "亨廷顿舞蹈症相关",
+        "examples": [],
+        "level": "CATEGORY",
+        "parent_id": "neuro",
+        "children": [
+          {
+            "id": "huntington-etiology",
+            "name": "亨廷顿舞蹈症病因机制",
+            "description": "亨廷顿舞蹈症相关的病因、病理机制",
+            "examples": [
+              "亨廷顿舞蹈症的病因、病理机制有哪些",
+              "亨廷顿舞蹈症病因机制"
+            ],
+            "level": "TOPIC",
+            "parent_id": "huntington",
+            "children": [],
+            "full_path": "神经退行性疾病 > 亨廷顿舞蹈症 > 亨廷顿舞蹈症病因机制",
+            "kind": "KB",
+            "doc_ids": [
+              "Huntington's disease"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "huntington-symptoms",
+            "name": "亨廷顿舞蹈症临床表现",
+            "description": "亨廷顿舞蹈症相关的症状、临床表现",
+            "examples": [
+              "亨廷顿舞蹈症的症状、临床表现有哪些",
+              "亨廷顿舞蹈症临床表现"
+            ],
+            "level": "TOPIC",
+            "parent_id": "huntington",
+            "children": [],
+            "full_path": "神经退行性疾病 > 亨廷顿舞蹈症 > 亨廷顿舞蹈症临床表现",
+            "kind": "KB",
+            "doc_ids": [
+              "Huntington's disease"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "huntington-treatment",
+            "name": "亨廷顿舞蹈症治疗药物",
+            "description": "亨廷顿舞蹈症相关的治疗方案、药物",
+            "examples": [
+              "亨廷顿舞蹈症的治疗方案、药物有哪些",
+              "亨廷顿舞蹈症治疗药物"
+            ],
+            "level": "TOPIC",
+            "parent_id": "huntington",
+            "children": [],
+            "full_path": "神经退行性疾病 > 亨廷顿舞蹈症 > 亨廷顿舞蹈症治疗药物",
+            "kind": "KB",
+            "doc_ids": [
+              "Huntington's disease"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "huntington-gene",
+            "name": "亨廷顿舞蹈症基因靶点",
+            "description": "亨廷顿舞蹈症相关的基因、蛋白、靶点",
+            "examples": [
+              "亨廷顿舞蹈症的基因、蛋白、靶点有哪些",
+              "亨廷顿舞蹈症基因靶点"
+            ],
+            "level": "TOPIC",
+            "parent_id": "huntington",
+            "children": [],
+            "full_path": "神经退行性疾病 > 亨廷顿舞蹈症 > 亨廷顿舞蹈症基因靶点",
+            "kind": "KB",
+            "doc_ids": [
+              "Huntington's disease"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          }
+        ],
+        "full_path": "神经退行性疾病 > 亨廷顿舞蹈症",
+        "kind": "KB",
+        "doc_ids": [],
+        "mcp_tool_id": null,
+        "require_confirm": false,
+        "top_k": null,
+        "prompt_template": null,
+        "prompt_snippet": null
+      },
+      {
+        "id": "dementia_lb",
+        "name": "路易体痴呆",
+        "description": "路易体痴呆相关",
+        "examples": [],
+        "level": "CATEGORY",
+        "parent_id": "neuro",
+        "children": [
+          {
+            "id": "dementia_lb-etiology",
+            "name": "路易体痴呆病因机制",
+            "description": "路易体痴呆相关的病因、病理机制",
+            "examples": [
+              "路易体痴呆的病因、病理机制有哪些",
+              "路易体痴呆病因机制"
+            ],
+            "level": "TOPIC",
+            "parent_id": "dementia_lb",
+            "children": [],
+            "full_path": "神经退行性疾病 > 路易体痴呆 > 路易体痴呆病因机制",
+            "kind": "KB",
+            "doc_ids": [
+              "Dementia with Lewy Bodies"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "dementia_lb-symptoms",
+            "name": "路易体痴呆临床表现",
+            "description": "路易体痴呆相关的症状、临床表现",
+            "examples": [
+              "路易体痴呆的症状、临床表现有哪些",
+              "路易体痴呆临床表现"
+            ],
+            "level": "TOPIC",
+            "parent_id": "dementia_lb",
+            "children": [],
+            "full_path": "神经退行性疾病 > 路易体痴呆 > 路易体痴呆临床表现",
+            "kind": "KB",
+            "doc_ids": [
+              "Dementia with Lewy Bodies"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "dementia_lb-treatment",
+            "name": "路易体痴呆治疗药物",
+            "description": "路易体痴呆相关的治疗方案、药物",
+            "examples": [
+              "路易体痴呆的治疗方案、药物有哪些",
+              "路易体痴呆治疗药物"
+            ],
+            "level": "TOPIC",
+            "parent_id": "dementia_lb",
+            "children": [],
+            "full_path": "神经退行性疾病 > 路易体痴呆 > 路易体痴呆治疗药物",
+            "kind": "KB",
+            "doc_ids": [
+              "Dementia with Lewy Bodies"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          },
+          {
+            "id": "dementia_lb-gene",
+            "name": "路易体痴呆基因靶点",
+            "description": "路易体痴呆相关的基因、蛋白、靶点",
+            "examples": [
+              "路易体痴呆的基因、蛋白、靶点有哪些",
+              "路易体痴呆基因靶点"
+            ],
+            "level": "TOPIC",
+            "parent_id": "dementia_lb",
+            "children": [],
+            "full_path": "神经退行性疾病 > 路易体痴呆 > 路易体痴呆基因靶点",
+            "kind": "KB",
+            "doc_ids": [
+              "Dementia with Lewy Bodies"
+            ],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": null,
+            "prompt_snippet": null
+          }
+        ],
+        "full_path": "神经退行性疾病 > 路易体痴呆",
+        "kind": "KB",
+        "doc_ids": [],
+        "mcp_tool_id": null,
+        "require_confirm": false,
+        "top_k": null,
+        "prompt_template": null,
+        "prompt_snippet": null
+      },
+      {
+        "id": "system",
+        "name": "系统问答",
+        "description": "问候、自我介绍、能力说明等系统话术",
+        "examples": [],
+        "level": "CATEGORY",
+        "parent_id": "neuro",
+        "children": [
+          {
+            "id": "system-greeting",
+            "name": "问候与自我介绍",
+            "description": "问候、自我介绍、能力说明",
+            "examples": [
+              "你好",
+              "你能做什么",
+              "你是谁"
+            ],
+            "level": "TOPIC",
+            "parent_id": "system",
+            "children": [],
+            "full_path": "神经退行性疾病 > 系统问答 > 问候与自我介绍",
+            "kind": "SYSTEM",
+            "doc_ids": [],
+            "mcp_tool_id": null,
+            "require_confirm": false,
+            "top_k": null,
+            "prompt_template": "你好，我是神经退行性疾病医学知识问答助手，可以回答帕金森、阿尔茨海默、渐冻症等疾病的病因、症状、治疗等问题。",
+            "prompt_snippet": null
+          }
+        ],
+        "full_path": "神经退行性疾病 > 系统问答",
+        "kind": "KB",
+        "doc_ids": [],
+        "mcp_tool_id": null,
+        "require_confirm": false,
+        "top_k": null,
+        "prompt_template": null,
+        "prompt_snippet": null
+      }
+    ],
+    "full_path": "神经退行性疾病",
+    "kind": "KB",
+    "doc_ids": [],
+    "mcp_tool_id": null,
+    "require_confirm": false,
+    "top_k": null,
+    "prompt_template": null,
+    "prompt_snippet": null
+  }
+]

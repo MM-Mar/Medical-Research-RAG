@@ -28,6 +28,7 @@
 | graph-channel | v0.7.0 | 本地图谱降级 + 实体解析 + 融合保底 + 语料扩充 | 290 个测试 |
 | eval-expand | v0.8.0 | 评测集 5→12 条 + 三通道对比 +10pp | 290 个测试 |
 | p2-engineering | v0.9.0 | CI workflow + 本地 Trace 端点 + PR 记录 | 294 个测试 |
+| java-four-capabilities | v1.8.0 | 移植 Java 四项能力：三段检索预算 + 检索作用域 + 树形意图分类 + 分布式排队限流 | 378 个测试 |
 
 ## PR 评审清单（每个 feature 合并前必查）
 

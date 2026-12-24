@@ -88,7 +88,7 @@ async def test_multi_channel_engine(monkeypatch):
     term = ResolvedTerm(alias="pd", standard="帕金森", entity_type="disease", source="dictionary", confidence=1.0)
     fused = await engine.retrieve("帕金森症状", resolved_terms=[term])
     assert fused
-    assert len(fused) <= engine.budget.fusion_top_k
+    assert len(fused) <= engine.budget.candidate_limit
 
 
 @pytest.mark.asyncio

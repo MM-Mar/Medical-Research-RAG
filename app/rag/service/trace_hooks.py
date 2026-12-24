@@ -68,8 +68,14 @@ def list_traces(limit: int = 20) -> list[dict[str, Any]]:
     return [t.to_dict() for t in traces]
 
 
+def get_trace(run_id: str) -> dict[str, Any] | None:
+    """按 run_id 查询单条轨迹（不存在返回 None）。"""
+    trace = get_trace_store().get(run_id)
+    return trace.to_dict() if trace is not None else None
+
+
 def clear_traces() -> None:
     get_trace_store().clear()
 
 
-__all__ = ["AGENT_NODE_NAMES", "RAG_NODE_NAMES", "clear_traces", "list_traces", "record_rag_trace"]
+__all__ = ["AGENT_NODE_NAMES", "RAG_NODE_NAMES", "clear_traces", "get_trace", "list_traces", "record_rag_trace"]

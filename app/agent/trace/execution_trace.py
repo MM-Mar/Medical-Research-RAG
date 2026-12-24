@@ -98,6 +98,12 @@ class AgentTraceStore:
     def list_recent(self, limit: int = 20) -> list[AgentTrace]:
         return list(self._traces[-limit:])
 
+    def get(self, run_id: str) -> AgentTrace | None:
+        for trace in reversed(self._traces):
+            if trace.run_id == run_id:
+                return trace
+        return None
+
     def clear(self) -> None:
         self._traces.clear()
 

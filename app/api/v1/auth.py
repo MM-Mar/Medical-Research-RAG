@@ -41,4 +41,9 @@ def login(req: LoginRequest, db: Session = Depends(get_db_session)) -> TokenResp
 
 @router.get("/me")
 def me(user=Depends(get_current_user)) -> dict:
-    return {"user_id": user.user_id, "username": user.username, "roles": user.roles or []}
+    return {
+        "user_id": user.user_id,
+        "username": user.username,
+        "roles": user.roles or [],
+        "is_admin": "admin" in (user.roles or []),
+    }

@@ -89,8 +89,8 @@ def test_dedup_similar_chunks():
 
 
 def test_budget_dict_roundtrip():
-    b = RetrievalBudget(vector_top_k=3, context_top_k=4)
-    assert RetrievalBudget.from_dict(b.to_dict()).vector_top_k == 3
+    b = RetrievalBudget(recall_budget=3, context_top_k=4)
+    assert RetrievalBudget.from_dict(b.to_dict()).recall_budget == 3
 
 
 def test_rerank_postprocessor_fallback():
