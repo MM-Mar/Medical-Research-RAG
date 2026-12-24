@@ -2,7 +2,8 @@
 
 > 目标：把 Java 版 `ragent-main` 已验证的 **树形意图分类器 / 分布式排队限流 / 三段检索预算 / 检索作用域** 移植进 `Medical-Research-RAG`（Python 主线），让简历五条亮点全部由 Python 代码支撑，技术栈主语统一为 Python。
 > 原则：**Python 原生实现，不照搬 Java 结构**；LangGraph 编排不变；每项能力都有降级路径，Redis / DB 不可用时主链路照常可跑。
-> 状态：**待批准，未开工**。
+> 状态：**已实施并合并到 develop**（`449a086` 四项能力 + `4ce566a` 测试 fake 修复/种子树）。
+> 验收：新增 91 个测试（budget_scope 17 / intent_tree 31 / fair_queue_limiter 12 / 其他 31），全量 387 通过；原有 1 个失败（`test_admin_knowledge_documents_list_and_delete` 的 fake 未模拟 delete）已修。
 
 ---
 
